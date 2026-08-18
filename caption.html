@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Try This With AI Post Caption - Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .prompt-workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .step-label {
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 5px 16px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid var(--accent-danger);
+      color: var(--accent-danger);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: var(--accent-danger);
+      color: white;
+    }
+
+    label {
+      display: block;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .dynamic-input {
+      width: 100%;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      padding: 15px;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .dynamic-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 30px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 25px;
+      line-height: 1.6;
+      word-break: break-word;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    /* Scrollbar Styling */
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      text-decoration: none;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #020617;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: white;
+    }
+
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.6rem; }
+      .step-card { padding: 25px; }
+      .prompt-content { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Try This With AI Post Caption</h1>
+    </header>
+
+    <div class="prompt-workflow">
+      
+      <!-- Input Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Configuration</span>
+          <button class="clear-btn" onclick="clearInput()">Clear</button>
+        </div>
+        <label for="urlInput">[URL of Authority Content]</label>
+        <input type="text" id="urlInput" class="dynamic-input" placeholder="Paste the content URL here..." oninput="updatePrompt()">
+      </div>
+
+      <!-- Result Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Generated Prompt</span>
+        </div>
+        <div class="prompt-content" id="p1"></div>
+        <button class="btn copy-btn" onclick="copyText('p1', this)">
+          <span>Copy Full Prompt</span>
+        </button>
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const template = `একই conversation-এ ইতিমধ্যে তৈরি করা "Authority Content" এবং তার ভিত্তিতে তৈরি করা "Social Media Image"-কে সম্পূর্ণ source of truth হিসেবে ব্যবহার করুন। 
+
+এখন আপনার কাজ হল ওই Image-এর সঙ্গে প্রকাশ করার জন্য একটি সংক্ষিপ্ত, curiosity-driven social media copy তৈরি করা, যার একমাত্র উদ্দেশ্য হল পাঠককে থামানো, বিষয়টি নিয়ে একটি গুরুত্বপূর্ণ প্রশ্ন বা অসম্পূর্ণ চিন্তা তৈরি করা, এবং শেষ পর্যন্ত তাকে Authority Content-টি পড়তে নিয়ে যাওয়া। 
+
+Authority Content-এর মূল idea, strategic meaning, teaching, example, distinction, diagnostic, এবং conclusion-এর বাইরে কোনও নতুন claim, angle, fact, example বা interpretation তৈরি করবেন না। 
+
+Image-এ যা সরাসরি দেখা যাচ্ছে, তার বর্ণনা বা পুনরাবৃত্তি করবেন না। 
+
+বরং Image যে প্রশ্ন, tension, ভুল ধারণা, overlooked possibility বা interesting contrast-এর ইঙ্গিত দিচ্ছে, তার মধ্যে সবচেয়ে শক্তিশালী দিকটি বেছে নিয়ে পাঠকের নিজের অভিজ্ঞতার সঙ্গে সেটির একটি স্বাভাবিক যোগ তৈরি করুন। 
+
+Copy-টি এমন হবে যাতে পাঠক মনে করেন, “বিষয়টা আমি এতদিন এভাবে দেখিনি” বা “এখানে আসলে আরও কিছু বোঝার আছে।” 
+
+কিন্তু Authority Content-এর মূল শিক্ষা, সম্পূর্ণ ব্যাখ্যা, final conclusion বা practical solution আগেই বলে দেবেন না। 
+
+অর্থাৎ copy curiosity তৈরি করবে, content-এর জায়গা নেবে না। ভাষা হবে স্বাভাবিক, আধুনিক কলকাতার বাংলা, সহজ কিন্তু বুদ্ধিদীপ্ত, এবং সর্বত্র “আপনি” ব্যবহার করবেন। “তুমি” বা “তুই” ব্যবহার করবেন না। অতিরঞ্জিত ভাষা, clickbait, generic motivational কথা, engagement bait, hashtag, emoji, “কমেন্ট করুন”, “শেয়ার করুন” বা অনুরূপ social-media cliché ব্যবহার করবেন না। 
+
+Copy সাধারণত ৮০ থেকে ১২০ শব্দের মধ্যে রাখুন এবং ২ থেকে ৪টি ছোট paragraph-এ লিখুন, যাতে মোবাইলে সহজে পড়া যায়। 
+
+শেষ paragraph-এ খুব স্বাভাবিকভাবে বোঝান যে বিষয়টির আসল ব্যাখ্যা Authority Content-এ রয়েছে এবং সেখানে যাওয়ার জন্য এই URL-টি ব্যবহার করতে হবে: [URL of Authority Content] 
+
+URL-টি এমনভাবে যুক্ত করুন যাতে সেটি বিজ্ঞাপন বা জোর করে দেওয়া CTA মনে না হয়, বরং আগের চিন্তার স্বাভাবিক পরবর্তী ধাপ মনে হয়। 
+
+পুরো copy লেখার আগে silently নির্ধারণ করুন: Image-এর কোন visual idea সবচেয়ে বেশি curiosity তৈরি করছে, Authority Content-এর কোন insight সেটির পেছনে রয়েছে, এবং সেই insight-এর কোন অংশ না বললে পাঠকের মূল Content-এ যাওয়ার যথেষ্ট কারণ তৈরি হবে। 
+তারপর শুধু final social media copy-টি দিন। 
+কোনও ব্যাখ্যা, analysis, heading, alternative version বা image description দেবেন না।`;
+
+    function updatePrompt() {
+      const userInput = document.getElementById('urlInput').value.trim() || "[URL of Authority Content]";
+      const finalPrompt = template.replace("[URL of Authority Content]", userInput);
+      document.getElementById('p1').innerText = finalPrompt;
+    }
+
+    function clearInput() {
+      document.getElementById('urlInput').value = "";
+      updatePrompt();
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `<span>Copied to Clipboard!</span>`;
+        btn.classList.add('copied');
+        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Initialize display on load
+    window.onload = updatePrompt;
+  </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Social Media Colour Library with ten coordinated palettes, HEX and RGB values, usage guidance, and content-to-colour recommendations.">
+<title>Social Media Colour Library</title>
+<style>
+:root{--page-bg:#f5f7f6;--surface:#fff;--soft:#f8faf9;--border:#e4e9e6;--text:#26332f;--muted:#66736e;--heading:#17231f;--brand:#28745b;--brand-soft:#eaf8f3;--shadow:0 10px 30px rgba(25,45,38,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#f7faf8,#f5f7f6);color:var(--text);font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65}
+button{font:inherit}
+.container{width:min(1180px,calc(100% - 28px));margin:28px auto 48px;background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.hero{padding:38px 42px 30px;background:radial-gradient(circle at 90% 10%,#eaf8f3 0,rgba(234,248,243,.55) 22%,transparent 42%),linear-gradient(135deg,#fff,#f8fbfa);border-bottom:1px solid var(--border)}
+.eyebrow{display:inline-flex;padding:6px 11px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:14px 0 8px;color:var(--heading);font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.03em}
+.hero p{max-width:820px;margin:0;color:var(--muted);font-size:16px}
+.toolbar{display:flex;gap:10px;margin-top:22px}
+.copy-btn{border:0;border-radius:10px;padding:10px 16px;background:var(--brand);color:#fff;cursor:pointer;font-weight:750;box-shadow:0 4px 12px rgba(40,116,91,.18);transition:.15s}
+.copy-btn:hover{transform:translateY(-1px);opacity:.94}
+.copy-btn:focus-visible{outline:3px solid #bdebdc;outline-offset:2px}
+.quick-nav{display:flex;flex-wrap:wrap;gap:8px;padding:18px 42px;border-bottom:1px solid var(--border);background:#fff}
+.quick-nav a{text-decoration:none;color:#41514b;background:var(--soft);border:1px solid var(--border);padding:7px 11px;border-radius:999px;font-size:13px;font-weight:650}
+.quick-nav a:hover{background:var(--brand-soft);color:var(--brand)}
+.content{padding:34px 42px 42px}
+h2,h3{color:var(--heading);line-height:1.25;letter-spacing:-.015em}
+h2{font-size:25px;margin:34px 0 12px}h3{font-size:20px;margin:30px 0 12px}p{margin:10px 0 16px}
+.table-wrapper{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0 28px;border:1px solid var(--border);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:900px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--border);vertical-align:middle;font-size:14px}
+th{position:sticky;top:0;z-index:1;background:#f6f9f7;color:#405049;font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:800}
+tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfdfc}
+.hex-cell{font-family:"SFMono-Regular",Consolas,monospace;white-space:nowrap;color:#33423d}
+.swatch{display:inline-block;width:30px;height:30px;vertical-align:middle;margin-right:8px;border-radius:7px;border:1px solid rgba(0,0,0,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.rgb{display:block;margin:2px 0 0 38px;font-family:Inter,"Segoe UI",sans-serif;font-size:11px;color:#7a8782;font-weight:500}
+blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid var(--brand);border-radius:0 10px 10px 0;background:var(--brand-soft);color:#31443d}
+.footer-note{margin-top:28px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+@media(max-width:768px){.container{width:calc(100% - 16px);margin:8px auto 24px;border-radius:18px}.hero{padding:26px 20px 22px}.quick-nav{padding:14px 20px;overflow-x:auto;flex-wrap:nowrap}.quick-nav a{white-space:nowrap}.content{padding:24px 20px 30px}h1{font-size:30px}h2{font-size:22px}h3{font-size:18px}table{min-width:850px}th,td{padding:11px 12px}.swatch{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.copy-btn{transition:none}}
+</style>
+</head>
+<body>
+<main class="container" id="printableArea">
+<header class="hero">
+<span class="eyebrow">Design Reference</span>
+<h1>Social Media Colour Library</h1>
+<p>Ten coordinated light, elegant colour palettes for social-media content. Choose colours by the mood and purpose of a post—not by the platform—while keeping the overall visual language consistent.</p>
+<div class="toolbar"><button class="copy-btn" id="copyBtn" type="button" onclick="copyContent()">Copy Colour Library</button></div>
+</header>
+<nav class="quick-nav" aria-label="Page sections">
+<a href="#library">Colour Library</a><a href="#hierarchy">Colour Hierarchy</a><a href="#guide">Content Guide</a><a href="#decision">Quick Decision System</a>
+</nav>
+<div class="content" id="contentToCopy">
+        <p>Absolutely. I’d treat these as a <strong>Social Media Colour Library</strong>—not ten separate brand palettes. The idea is that you can choose a palette based on the <em>mood and purpose of a particular post</em>, while keeping your typography, layout and overall design language consistent.</p>
+
+        <h3 id="library">Social Media Colour Library</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Palette</th>
+                        <th>Lightest</th>
+                        <th>Light</th>
+                        <th>Mid</th>
+                        <th>Accent</th>
+                        <th>Deep</th>
+                        <th>Best Used For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1</strong></td>
+                        <td>🌿 <strong>Mint Garden</strong></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#EAF8F3"></span>#EAF8F3<small class="rgb">(234, 248, 243)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#C8EBDD"></span>#C8EBDD<small class="rgb">(200, 235, 221)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#8DD1B5"></span>#8DD1B5<small class="rgb">(141, 209, 181)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#4CAF88"></span>#4CAF88<small class="rgb">(76, 175, 136)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#28745B"></span>#28745B<small class="rgb">(40, 116, 91)</small></td>
+                        <td>Growth, learning, positive ideas, how-to content</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2</strong></td>
+                        <td>☁️ <strong>Sky Blue</strong></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#EEF7FF"></span>#EEF7FF<small class="rgb">(238, 247, 255)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#D2E9FA"></span>#D2E9FA<small class="rgb">(210, 233, 250)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#91C8EC"></span>#91C8EC<small class="rgb">(145, 200, 236)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#4D9FD4"></span>#4D9FD4<small class="rgb">(77, 159, 212)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#286B98"></span>#286B98<small class="rgb">(40, 107, 152)</small></td>
+                        <td>AI, technology, facts, explanations, educational content</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3</strong></td>
+                        <td>💜 <strong>Lavender Mist</strong></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#F5F2FF"></span>#F5F2FF<small class="rgb">(245, 242, 255)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#E1DBFA"></span>#E1DBFA<small class="rgb">(225, 219, 250)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#B5A9E4"></span>#B5A9E4<small class="rgb">(181, 169, 228)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#8274C6"></span>#8274C6<small class="rgb">(130, 116, 198)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#594B9A"></span>#594B9A<small class="rgb">(89, 75, 154)</small></td>
+                        <td>Creativity, ideas, reflection, deeper thinking</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4</strong></td>
+                        <td>🍑 <strong>Peach Bloom</strong></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#FFF3EC"></span>#FFF3EC<small class="rgb">(255, 243, 236)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#FFDCCB"></span>#FFDCCB<small class="rgb">(255, 220, 203)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#FFB596"></span>#FFB596<small class="rgb">(255, 181, 150)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#E98261"></span>#E98261<small class="rgb">(233, 130, 97)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#B9573E"></span>#B9573E<small class="rgb">(185, 87, 62)</small></td>
+                        <td>Stories, emotions, human experiences, relatable content</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5</strong></td>
+                        <td>🌼 <strong>Butter Lemon</strong></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#FFFCEB"></span>#FFFCEB<small class="rgb">(255, 252, 235)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#F9EEB5"></span>#F9EEB5<small class="rgb">(249, 238, 181)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#E7D778"></span>#E7D778<small class="rgb">(231, 215, 120)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#C4B63F"></span>#C4B63F<small class="rgb">(196, 182, 63)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#81772A"></span>#81772A<small class="rgb">(129, 119, 42)</small></td>
+                        <td>Tips, quick wins, motivation, attention-grabbing posts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>6</strong></td>
+                        <td>🩵 <strong>Aqua Breeze</strong></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#EBFAF9"></span>#EBFAF9<small class="rgb">(235, 250, 249)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#C7EEEB"></span>#C7EEEB<small class="rgb">(199, 238, 235)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#87D6D0"></span>#87D6D0<small class="rgb">(135, 214, 208)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#45B7B0"></span>#45B7B0<small class="rgb">(69, 183, 176)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#287E7A"></span>#287E7A<small class="rgb">(40, 126, 122)</small></td>
+                        <td>Modern, youthful, digital, community-oriented content</td>
+                    </tr>
+                    <tr>
+                        <td><strong>7</strong></td>
+                        <td>🌸 <strong>Rose Blush</strong></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#FFF2F5"></span>#FFF2F5<small class="rgb">(255, 242, 245)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#F8D9E1"></span>#F8D9E1<small class="rgb">(248, 217, 225)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#EBA9B8"></span>#EBA9B8<small class="rgb">(235, 169, 184)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#D87991"></span>#D87991<small class="rgb">(216, 121, 145)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#9B4B62"></span>#9B4B62<small class="rgb">(155, 75, 98)</small></td>
+                        <td>Personal stories, empathy, encouragement, emotional topics</td>
+                    </tr>
+                    <tr>
+                        <td><strong>8</strong></td>
+                        <td>🌱 <strong>Sage Leaf</strong></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#F2F7F1"></span>#F2F7F1<small class="rgb">(242, 247, 241)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#D8E8D3"></span>#D8E8D3<small class="rgb">(216, 232, 211)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#A8C69F"></span>#A8C69F<small class="rgb">(168, 198, 159)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#709D69"></span>#709D69<small class="rgb">(112, 157, 105)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#4B7147"></span>#4B7147<small class="rgb">(75, 113, 71)</small></td>
+                        <td>Trust, wisdom, guidance, serious educational content</td>
+                    </tr>
+                    <tr>
+                        <td><strong>9</strong></td>
+                        <td>🍊 <strong>Apricot Cream</strong></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#FFF6ED"></span>#FFF6ED<small class="rgb">(255, 246, 237)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#FFE2C7"></span>#FFE2C7<small class="rgb">(255, 226, 199)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#FFC18F"></span>#FFC18F<small class="rgb">(255, 193, 143)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#E99A55"></span>#E99A55<small class="rgb">(233, 154, 85)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#A96532"></span>#A96532<small class="rgb">(169, 101, 50)</small></td>
+                        <td>Energy, action, challenges, announcements, calls to action</td>
+                    </tr>
+                    <tr>
+                        <td><strong>10</strong></td>
+                        <td>🔹 <strong>Periwinkle Sky</strong></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#F1F3FF"></span>#F1F3FF<small class="rgb">(241, 243, 255)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#D9DEFA"></span>#D9DEFA<small class="rgb">(217, 222, 250)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#A9B4E5"></span>#A9B4E5<small class="rgb">(169, 180, 229)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#6879C5"></span>#6879C5<small class="rgb">(104, 121, 197)</small></td>
+                        <td class="hex-cell"><span class="swatch" style="background:#435399"></span>#435399<small class="rgb">(67, 83, 153)</small></td>
+                        <td>Premium educational content, insights, authority, sophisticated posts</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3 id="hierarchy">How to read the five colours</h3>
+
+        <p>Don't think of the five colours as five colours that <strong>must all appear in every design</strong>.</p>
+
+        <p>Think of them as a hierarchy:</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Colour</th>
+                        <th>Primary Function</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Lightest</strong></td>
+                        <td>Main background / large areas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Light</strong></td>
+                        <td>Cards, panels, secondary backgrounds</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mid</strong></td>
+                        <td>Illustrations, shapes, decorative elements</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Accent</strong></td>
+                        <td>Important words, buttons, highlights, icons</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Deep</strong></td>
+                        <td>Headings, strong text, borders, emphasis</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>For example, a simple Instagram/Facebook graphic could use:</p>
+
+        <p>
+            <strong>Lightest:</strong> 75%<br>
+            <strong>Light:</strong> 10%<br>
+            <strong>Mid:</strong> 8%<br>
+            <strong>Accent:</strong> 5%<br>
+            <strong>Deep:</strong> 2%
+        </p>
+
+        <p>This keeps the design <strong>light and elegant rather than colourful and busy</strong>.</p>
+
+        <hr>
+
+        <h2 id="guide">Which palette should you choose for which type of post?</h2>
+
+        <p>This is where the library becomes really useful.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Content Type</th>
+                        <th>First Choice</th>
+                        <th>Alternative</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Educational explanation</td>
+                        <td><strong>Sky Blue</strong></td>
+                        <td>Sage Leaf</td>
+                    </tr>
+                    <tr>
+                        <td>AI / Technology</td>
+                        <td><strong>Sky Blue</strong></td>
+                        <td>Aqua Breeze</td>
+                    </tr>
+                    <tr>
+                        <td>New idea / concept</td>
+                        <td><strong>Lavender Mist</strong></td>
+                        <td>Periwinkle Sky</td>
+                    </tr>
+                    <tr>
+                        <td>Inspirational</td>
+                        <td><strong>Butter Lemon</strong></td>
+                        <td>Mint Garden</td>
+                    </tr>
+                    <tr>
+                        <td>Personal story</td>
+                        <td><strong>Peach Bloom</strong></td>
+                        <td>Rose Blush</td>
+                    </tr>
+                    <tr>
+                        <td>Emotional / empathetic</td>
+                        <td><strong>Rose Blush</strong></td>
+                        <td>Peach Bloom</td>
+                    </tr>
+                    <tr>
+                        <td>How-to / tutorial</td>
+                        <td><strong>Mint Garden</strong></td>
+                        <td>Sky Blue</td>
+                    </tr>
+                    <tr>
+                        <td>Tips / quick advice</td>
+                        <td><strong>Butter Lemon</strong></td>
+                        <td>Apricot Cream</td>
+                    </tr>
+                    <tr>
+                        <td>Productivity</td>
+                        <td><strong>Mint Garden</strong></td>
+                        <td>Aqua Breeze</td>
+                    </tr>
+                    <tr>
+                        <td>Deep insight</td>
+                        <td><strong>Periwinkle Sky</strong></td>
+                        <td>Lavender Mist</td>
+                    </tr>
+                    <tr>
+                        <td>Authority / expertise</td>
+                        <td><strong>Sage Leaf</strong></td>
+                        <td>Periwinkle Sky</td>
+                    </tr>
+                    <tr>
+                        <td>Community / engagement</td>
+                        <td><strong>Aqua Breeze</strong></td>
+                        <td>Mint Garden</td>
+                    </tr>
+                    <tr>
+                        <td>Challenge / action</td>
+                        <td><strong>Apricot Cream</strong></td>
+                        <td>Butter Lemon</td>
+                    </tr>
+                    <tr>
+                        <td>Announcement</td>
+                        <td><strong>Apricot Cream</strong></td>
+                        <td>Sky Blue</td>
+                    </tr>
+                    <tr>
+                        <td>CTA / important message</td>
+                        <td><strong>Apricot Cream</strong></td>
+                        <td>Butter Lemon</td>
+                    </tr>
+                    <tr>
+                        <td>Children's / youthful content</td>
+                        <td><strong>Aqua Breeze</strong></td>
+                        <td>Mint Garden</td>
+                    </tr>
+                    <tr>
+                        <td>Premium content</td>
+                        <td><strong>Periwinkle Sky</strong></td>
+                        <td>Sage Leaf</td>
+                    </tr>
+                    <tr>
+                        <td>Trust-building</td>
+                        <td><strong>Sage Leaf</strong></td>
+                        <td>Sky Blue</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>A particularly useful rule</h3>
+
+        <p>Don't decide:</p>
+
+        <blockquote>
+            "Facebook gets blue."
+        </blockquote>
+
+        <p>Instead decide:</p>
+
+        <blockquote>
+            <strong>"This is an educational post, so I'll use Sky Blue."</strong>
+        </blockquote>
+
+        <p>Then the same visual language works across <strong>Facebook → Instagram → Pinterest → WhatsApp</strong>.</p>
+
+        <hr>
+
+        <h2 id="decision">If you want a very simple decision system</h2>
+
+        <p>You don't actually need to remember all ten.</p>
+
+        <p>Use this:</p>
+
+        <p>
+            <strong>🌿 Mint Garden</strong> → <em>Learn / Grow</em><br>
+            <strong>☁️ Sky Blue</strong> → <em>Understand / Explain</em><br>
+            <strong>💜 Lavender Mist</strong> → <em>Think / Create</em><br>
+            <strong>🍑 Peach Bloom</strong> → <em>Feel / Relate</em><br>
+            <strong>🌼 Butter Lemon</strong> → <em>Notice / Act</em><br>
+            <strong>🩵 Aqua Breeze</strong> → <em>Connect / Explore</em><br>
+            <strong>🌸 Rose Blush</strong> → <em>Care / Encourage</em><br>
+            <strong>🌱 Sage Leaf</strong> → <em>Trust / Learn deeply</em><br>
+            <strong>🍊 Apricot Cream</strong> → <em>Do / Take action</em><br>
+            <strong>🔹 Periwinkle Sky</strong> → <em>Think deeply / Premium</em>
+        </p>
+
+        <p>That gives you a very natural <strong>content-to-colour relationship</strong>.</p>
+
+        <h3>One important recommendation</h3>
+
+        <p>I would <strong>not use all 10 palettes equally</strong>.</p>
+
+        <p>For a recognisable social presence, I'd eventually identify:</p>
+
+        <p>
+            <strong>3 Core Palettes</strong><br>
+            → used for perhaps 70–80% of your content
+        </p>
+
+        <p>
+            <strong>4 Supporting Palettes</strong><br>
+            → used when the subject calls for a different emotional tone
+        </p>
+
+        <p>
+            <strong>3 Special Palettes</strong><br>
+            → used occasionally for campaigns, announcements, launches or particularly important content.
+        </p>
+
+        <p>That way you get <strong>variety without losing visual identity</strong>.</p>
+
+        <div class="footer-note"><strong>Working principle:</strong> Use colour to reflect the content mood and purpose, while keeping typography, layout, spacing and visual language consistent across Facebook, Instagram, Pinterest and WhatsApp.</div>
+    </div>
+</main>
+<script>
+function copyContent(){
+ const b=document.getElementById('copyBtn'),t=document.getElementById('contentToCopy').innerText;
+ navigator.clipboard.writeText(t).then(()=>{const old=b.textContent;b.textContent='✓ Colour Library Copied';setTimeout(()=>b.textContent=old,1800)}).catch(()=>{b.textContent='Copy failed — please try again';setTimeout(()=>b.textContent='Copy Colour Library',2200)});
+}
+</script>
+</body>
+</html>

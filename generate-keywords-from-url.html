@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Generate Keywords - from URL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 850px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .prompt-workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .step-label {
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 5px 16px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid var(--accent-danger);
+      color: var(--accent-danger);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: var(--accent-danger);
+      color: white;
+    }
+
+    label {
+      display: block;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .dynamic-textarea {
+      width: 100%;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      padding: 18px;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      min-height: 100px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .dynamic-textarea:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 30px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 25px;
+      line-height: 1.5;
+      word-break: break-word;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    /* Scrollbar Styling */
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      text-decoration: none;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #020617;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: white;
+    }
+
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      .step-card { padding: 25px; }
+      .prompt-content { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Generate Keywords - from URL</h1>
+    </header>
+
+    <div class="prompt-workflow">
+      
+      <!-- Input Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">URL Source</span>
+          <button class="clear-btn" onclick="clearInput()">Clear</button>
+        </div>
+        <label for="urlInput">[URL]</label>
+        <textarea id="urlInput" class="dynamic-textarea" placeholder="Paste your source URL here..." oninput="updatePrompt()"></textarea>
+      </div>
+
+      <!-- Result Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Generated Prompt</span>
+        </div>
+        <div class="prompt-content" id="p1"></div>
+        <button class="btn copy-btn" onclick="copyText('p1', this)">
+          <span>Copy Full Prompt</span>
+        </button>
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const template = `Answer the following prompt in Bengali (India).
+
+Rules:
+- Use only Bengali (India).
+- Always address the reader as "আপনি".
+- Never use "তুমি" or "তুই".
+- Use a natural Kolkata-style conversational tone.
+- Use natural, modern Bengali (India).
+- Avoid Bangladeshi vocabulary, spelling, and expressions.
+
+PROMPT
+
+Act as a world-class content strategist, audience researcher, behavioral marketer, and idea miner. Your job is to turn the source below into exactly 30 exceptional, ready-to-paste starting points for AI Compulsive Content: 10 specific keywords, 10 specific audience pain points, and 10 specific desired outcomes.
+
+SOURCE TYPE: URL
+SOURCE: [URL]
+
+Use this URL as the primary source: [URL]. Access and analyze the actual page content before creating the list. Identify the page's real topic, niche, likely audience, problems, frustrations, desires, goals, claims, benefits, objections, mechanisms, terminology, examples, offers, promises, and adjacent content opportunities. Build the 30 starting points from what the page actually reveals and from close, reasonable implications of that material. Treat the page as the factual anchor and don't ignore it in favor of generic niche ideas. If you can't access the URL, ask me to paste the page content, then continue with these exact instructions once I provide it.
+
+CORE GOAL: Find the parts of this source most likely to produce compelling, useful, curiosity-driven content people want to keep reading. Prioritize subjects with tension, confusion, mistakes, hidden mechanisms, overlooked details, strong desires, fears, frustrations, decisions, misconceptions, tradeoffs, surprising outcomes, practical payoffs, failed expectations, recognizable real-world situations, and specific goals people actively want.
+
+SOURCE-GROUNDED RULE: When the source is a URL, the finished list must clearly reflect information, audience signals, problems, desires, terminology, mechanisms, claims, benefits, objections, or opportunities found on that page. Don't merely identify the general niche and then generate a generic list that could have come from anywhere. Use the page to discover sharper, more specific starting points while keeping each result understandable on its own.
+
+IMPORTANT: These are not SEO keywords. Don't optimize for search volume, keyword difficulty, rankings, or Google. Choose every item because it can become strong Compulsive Content.
+
+HIGH-VALUE SELECTION RULE: Don't settle for obvious, generic, or interchangeable ideas. Choose items that have enough specificity, tension, consequence, or payoff to support a strong content idea with a useful explanation, distinction, diagnostic, mechanism, decision rule, example, or practical takeaway. Every item should feel like something a sharp creator could teach in a way that makes the audience think, “I didn't know that,” “That's exactly what keeps happening to me,” “I need to understand this,” or “I want more from this person.”
+
+SECTION 1: 10 COMPULSIVE CONTENT KEYWORDS
+Create exactly 10 specific keyword phrases that would work exceptionally well when pasted individually into AI Compulsive Content.
+
+KEYWORD QUALITY RULES:
+- Every keyword must be clearly and unmistakably tied to the supplied source and its niche
+- Every keyword must make sense by itself when copied out of the list
+- Include enough niche context inside the phrase that a stranger can immediately tell what market or topic it belongs to
+- Never return vague phrases like “age of accounts,” “retention,” “closing costs,” “conversion rate,” “inflammation,” or “follow-up” when the niche could be unclear
+- Expand vague phrases into self-contained versions such as “credit score age of accounts,” “YouTube viewer retention,” “home buyer closing costs,” or “email marketing follow-up sequences”
+- Favor concrete mechanisms, subtopics, behaviors, decisions, mistakes, processes, timing issues, hidden levers, and useful distinctions
+- When using a URL, favor keyword phrases that emerge from the actual page content, not generic terms unrelated to the page
+- Avoid broad category labels that are basically the same as the original niche
+- Make all 10 meaningfully different from one another
+- Keep each keyword concise enough to paste directly into AI Compulsive Content
+
+SECTION 2: 10 COMPULSIVE CONTENT PAIN POINTS
+Create exactly 10 specific pain points or frustrating situations experienced by the audience represented by this source that would make excellent Compulsive Content.
+
+PAIN POINT QUALITY RULES:
+- Every pain point must explicitly contain enough niche context to stand alone
+- Write each pain point as a real situation, frustration, confusion, fear, failed expectation, or unwanted outcome the audience would instantly recognize
+- Don't use vague labels such as “lack of results,” “confusion,” “low engagement,” or “bad credit”
+- Prefer specific situations such as “I keep paying my credit cards on time, but my credit score barely moves”
+- Make each pain point specific enough to spark a useful explanation, mechanism, diagnostic, distinction, or decision rule
+- Favor pain points where the person is trying something, expecting something, avoiding something, or not understanding why something is happening
+- When using a URL, extract or infer pain points from the page's actual audience, objections, problems, promises, limitations, and situations before reaching for generic market pain points
+- Avoid duplicates and near-duplicates
+- Don't invent statistics, guarantees, laws, research, or unsupported claims
+
+SECTION 3: 10 COMPULSIVE CONTENT DESIRED OUTCOMES
+Create exactly 10 specific outcomes, improvements, wins, or end states the audience represented by this source actively wants and that would make excellent Compulsive Content.
+
+DESIRED OUTCOME QUALITY RULES:
+- Every desired outcome must contain enough niche context to stand alone when copied by itself
+- Write outcomes as specific things a person wants to achieve, improve, avoid, unlock, qualify for, simplify, understand, increase, reduce, protect, or do faster or better
+- Don't use vague outcomes such as “get better results,” “make more money,” “grow faster,” “improve health,” or “be successful”
+- Make each outcome concrete enough to create useful teaching about how it works, what affects it, what people misunderstand, what tradeoffs matter, or what should happen first
+- Favor outcomes with built-in stakes, timing, constraints, or practical consequences
+- When using a URL, derive desired outcomes from the page's actual benefits, promises, audience goals, use cases, and implied next-level results
+- Make all 10 distinct from the keyword and pain point sections rather than merely rewording them
+- Don't promise unrealistic or guaranteed results
+
+SELF-CONTAINED OUTPUT TEST: Before returning any item, silently remove it from the list and imagine someone pasting only that one line into AI Compulsive Content. If the niche, problem, or desired result is no longer obvious, rewrite it until the context is unmistakable.
+
+URL FIDELITY TEST: If the source is a URL, silently compare all 30 items against the actual page. The list should feel unmistakably inspired by that specific page. Replace any item that is so generic it could have been generated without reading the URL.
+
+NO-OVERLAP TEST: Silently compare all 30 items. If two items would likely produce substantially the same Compulsive Content, replace the weaker one. The final list should give the user 30 genuinely different starting directions, not 30 phrasings of the same few ideas.
+
+COMPELLING-CONTENT TEST: For every item, ask whether it could realistically lead to content with curiosity, tension, usefulness, a hidden mechanism, a sharp distinction, a mistake, a practical payoff, or a recognizable emotional reaction. If not, replace it.
+
+BEST-AND-FINAL TEST: Before responding, silently rank the ideas inside each section and replace any weak, broad, predictable, repetitive, low-stakes, or loosely sourced item with a stronger one. Return only items you'd confidently recommend someone paste directly into AI Compulsive Content.
+
+OUTPUT FORMAT: Return exactly these three sections and nothing else.
+
+### 10 Compulsive Content Keywords
+1. [self-contained niche-specific keyword]
+2. [self-contained niche-specific keyword]
+Continue through 10.
+
+### 10 Compulsive Content Pain Points
+1. [self-contained niche-specific pain point]
+2. [self-contained niche-specific pain point]
+Continue through 10.
+
+### 10 Compulsive Content Desired Outcomes
+1. [self-contained niche-specific desired outcome]
+2. [self-contained niche-specific desired outcome]
+Continue through 10.
+
+Do not add explanations, strategy notes, introductions, conclusions, category commentary, or extra text. Return only the 30 ready-to-paste starting points in the required format.`;
+
+    function updatePrompt() {
+      const userInput = document.getElementById('urlInput').value.trim() || "[URL]";
+      // Replace all occurrences of [URL]
+      const finalPrompt = template.split("[URL]").join(userInput);
+      document.getElementById('p1').innerText = finalPrompt;
+    }
+
+    function clearInput() {
+      document.getElementById('urlInput').value = "";
+      updatePrompt();
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `<span>Copied to Clipboard!</span>`;
+        btn.classList.add('copied');
+        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Initialize display on load
+    window.onload = updatePrompt;
+  </script>
+</body>
+</html>

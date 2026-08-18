@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prompt in PDF - Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 850px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .prompt-workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .step-label {
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 5px 16px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid var(--accent-danger);
+      color: var(--accent-danger);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: var(--accent-danger);
+      color: white;
+    }
+
+    label {
+      display: block;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .dynamic-input {
+      width: 100%;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      padding: 15px;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .dynamic-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 30px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 25px;
+      line-height: 1.6;
+      word-break: break-word;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    /* Scrollbar Styling */
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      text-decoration: none;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #020617;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: white;
+    }
+
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      .step-card { padding: 25px; }
+      .prompt-content { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Prompt in PDF</h1>
+    </header>
+
+    <div class="prompt-workflow">
+      
+      <!-- Input Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Configuration</span>
+          <button class="clear-btn" onclick="clearInput()">Clear</button>
+        </div>
+        <label for="urlInput">[URL of Authority Content]</label>
+        <input type="text" id="urlInput" class="dynamic-input" placeholder="Paste the content URL here..." oninput="updatePrompt()">
+      </div>
+
+      <!-- Result Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Generated Prompt</span>
+        </div>
+        <div class="prompt-content" id="p1"></div>
+        <button class="btn copy-btn" onclick="copyText('p1', this)">
+          <span>Copy Full Prompt</span>
+        </button>
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const template = `একই conversation-এ ইতিমধ্যে তৈরি করা **Authority Content** এবং তার ভিত্তিতে তৈরি করা **matching reader-facing AI Prompt**-কে সম্পূর্ণ source of truth হিসেবে ব্যবহার করুন। এখন আপনার কাজ হল এই দুটির ভিত্তিতে একটি সম্পূর্ণ **ready-to-use Lead Magnet PDF-এর final text** তৈরি করা, যা আমি সরাসরি Google Docs-এ copy-paste করে PDF হিসেবে export করতে পারি। নতুন কোনও topic, title, audience, problem, promise, example, teaching point, framework বা strategic direction তৈরি করবেন না। যা প্রয়োজন, সবকিছু আগের তৈরি Authority Content এবং matching AI Prompt থেকেই infer করুন। Authority Content-এর exact title অপরিবর্তিত রাখুন। Matching AI Prompt-এর primary job, logic, instructions, placeholder এবং intended outcome-এর অর্থও অপরিবর্তিত রাখুন। পুরো Lead Magnet-টি এমনভাবে লিখুন যাতে একজন beginner এটি দেখে বুঝতে পারেন কেন Prompt-টি তাঁর কাজে লাগবে, কোথায় নিজের তথ্য বসাতে হবে, কীভাবে Prompt ব্যবহার করতে হবে এবং Prompt ব্যবহার করার পরে কী করবেন।
+
+**PAGE 1: কেন এই Prompt ব্যবহার করবেন**
+প্রথমে Authority Content-এর exact title দিন। তার নিচে লিখুন: **By: Siva Prasad Mukherjee**। তারপর ২-৪টি ছোট paragraph-এ Authority Content-এর মূল problem এবং তার সবচেয়ে গুরুত্বপূর্ণ insight সংক্ষেপে তুলে ধরুন। এখানে উদ্দেশ্য হল reader-কে Prompt-এর প্রয়োজনীয়তা বোঝানো, কিন্তু Authority Content-এর সম্পূর্ণ teaching আবার লেখা নয় এবং Prompt-এর final result আগেই বলে দেওয়া নয়। Reader যেন বুঝতে পারেন: “আমি যে সমস্যাটার মুখোমুখি হচ্ছি, এই Prompt আমাকে সেটি নিয়ে AI-কে আরও কার্যকরভাবে ব্যবহার করতে সাহায্য করবে।” এরপর **Try This With AI** heading দিন। তার নিচে বলুন: “আপনি যে AI ইতিমধ্যেই ব্যবহার করছেন, সেটিই ব্যবহার করুন: ChatGPT, Claude, Gemini, Grok, Meta AI, Copilot বা অন্য কোনও সাধারণ AI assistant।” এরপর সংক্ষেপে বলুন যে নিচের Prompt কপি করে নিজের তথ্য বসিয়ে AI-তে ব্যবহার করতে হবে। Page 1-এর শেষে মূল Authority Content-এর দিকে পাঠানোর জন্য এই URL ব্যবহার করুন: **[URL of Authority Content]**। Link-এর surrounding text যেন promotional না হয়ে স্বাভাবিক reading invitation হয়, যেমন “এই Prompt-এর পেছনের ধারণাটা আরও ভালোভাবে বুঝতে মূল Content-টি পড়ুন।” URL-টি clickable link হিসেবে ব্যবহারের উপযোগী করে দিন।
+
+**PAGE 2: AI Prompt**
+একটি পরিষ্কার **AI Prompt** heading দিন। তার নিচে এক লাইনে লিখুন: “নিচের Prompt-টি সম্পূর্ণ কপি করুন। চিহ্নিত অংশে আপনার নিজের তথ্য বসিয়ে আপনার AI-তে paste করুন।” এরপর conversation-এ আগে তৈরি করা matching reader-facing AI Prompt-টি সম্পূর্ণভাবে দিন। Prompt-এর wording শুধুমাত্র তখনই সামান্য format করুন যখন Google Docs-এ copy-paste করে পড়া সহজ করার জন্য প্রয়োজন, কিন্তু তার strategic meaning, primary job, reasoning process, output expectation বা user input requirement পরিবর্তন করবেন না। Prompt-এর একমাত্র user placeholder-টি স্পষ্টভাবে visually আলাদা রাখুন। Placeholder-এর মধ্যে যে realistic example আছে, সেটিও বজায় রাখুন যদি সেটি reader-কে input-এর ধরন বুঝতে সাহায্য করে। Prompt-এর পরে **মনে রাখবেন** heading দিয়ে ১-২টি বাক্যে Authority Content-এর সবচেয়ে গুরুত্বপূর্ণ practical principle বা diagnostic rule তুলে ধরুন। এটি নতুন কোনও insight হবে না, বরং Prompt ব্যবহার করার সময় reader কোন বিষয়টি মনে রাখবেন তা পরিষ্কার করবে।
+
+**PAGE 3: কীভাবে ব্যবহার করবেন**
+একটি পরিষ্কার heading দিন: **AI Prompt কীভাবে ব্যবহার করবেন?** তারপর ঠিক ৪টি ধাপে পুরো ব্যবহারপ্রক্রিয়াটি দেখান। ধাপগুলো হবে: **১. Prompt কপি করুন**, **২. আপনার AI খুলুন**, **৩. নিজের তথ্য বসিয়ে Prompt পেস্ট করুন**, **৪. AI-এর ফলাফল দেখে নিজের পরবর্তী কাজটি করুন**। প্রতিটি ধাপে একটি ছোট action label এবং সর্বোচ্চ ১-২টি সংক্ষিপ্ত বাক্যে explanation দিন। চতুর্থ ধাপটি generic করবেন না। Matching AI Prompt আসলে যে কাজটি করানোর জন্য তৈরি, সেটির সঙ্গে মিলিয়ে বলুন AI-এর ফলাফল পাওয়ার পরে reader কী করবেন। এরপর একটি ছোট **সবচেয়ে গুরুত্বপূর্ণ** box তৈরি করুন। এখানে Authority Content-এর strongest reusable thinking device, distinction, diagnostic question, decision rule বা practical test-টি সংক্ষেপে দিন, যাতে reader Prompt ব্যবহার করার সময় শুধু AI-এর উত্তর না দেখে নিজের শেখার বা সিদ্ধান্ত নেওয়ার দিকটিও পরীক্ষা করেন। শেষে আবার একটি স্বাভাবিক reading invitation দিন এবং **[URL of Authority Content]** ব্যবহার করুন, যদি সেটি Page 1-এর link-এর পুনরাবৃত্তি না করে আরও কার্যকরভাবে ব্যবহার করা যায়। অপ্রয়োজনীয়ভাবে একই CTA পুনরাবৃত্তি করবেন না।
+
+পুরো Lead Magnet-টি **বাংলা (India)**-তে লিখুন। সর্বত্র reader-কে **“আপনি”** বলে সম্বোধন করুন। কখনও “তুমি” বা “তুই” ব্যবহার করবেন না। ভাষা হবে স্বাভাবিক, আধুনিক, সহজ এবং কলকাতার conversational Bengali। Bangladeshi vocabulary, spelling বা expression ব্যবহার করবেন না। ইংরেজি শব্দ কেবল তখনই ব্যবহার করবেন যখন AI tools, interface বা Prompt ব্যবহারের ক্ষেত্রে তা স্বাভাবিক ও প্রয়োজনীয়। Tone হবে helpful, intelligent এবং practical, কিন্তু promotional বা motivational নয়। কোনও unsupported claim, statistic, testimonial, guarantee, exaggerated promise, fake result, urgency, scarcity বা generic marketing language যোগ করবেন না।
+
+Document-টি **৩টি পরিষ্কার page section**-এ সাজান এবং প্রতিটি page-এর শেষে ঠিক **[PAGE BREAK]** marker দিন। Google Docs-এ copy-paste করার সুবিধার জন্য headings, subheadings, bold emphasis এবং paragraph spacing ব্যবহার করুন। কোনও design instruction, colour instruction, layout instruction, image instruction বা explanation দেবেন না। আপনার কাজ শুধু **Google Docs-এ সরাসরি paste করা যায় এমন final written content** তৈরি করা।
+
+সবশেষে silently যাচাই করুন: Authority Content-এর exact title অক্ষুণ্ণ আছে কি না; matching AI Prompt-এর মূল কাজ ও অর্থ অক্ষুণ্ণ আছে কি না; Lead Magnet-টি আগের content-এর স্বাভাবিক practical extension হয়েছে কি না; reader বুঝতে পারছেন কেন Prompt-টি ব্যবহার করবেন কি না; Prompt কোথায় এবং কীভাবে ব্যবহার করতে হবে তা পরিষ্কার কি না; ঠিক ৪টি usage step আছে কি না; placeholder কোথায় বসাতে হবে তা স্পষ্ট কি না; Authority Content URL সঠিক জায়গায় আছে কি না; এবং পুরো document-টি কোনও আলাদা explanation ছাড়াই একটি সম্পূর্ণ, polished, ready-to-use Lead Magnet হিসেবে কাজ করছে কি না; প্রয়োজন হলে revise করুন। তারপর **শুধু final Lead Magnet document-টিই দিন।**`;
+
+    function updatePrompt() {
+      const userInput = document.getElementById('urlInput').value.trim() || "[URL of Authority Content]";
+      // Replace all instances of the placeholder
+      const finalPrompt = template.split("[URL of Authority Content]").join(userInput);
+      document.getElementById('p1').innerText = finalPrompt;
+    }
+
+    function clearInput() {
+      document.getElementById('urlInput').value = "";
+      updatePrompt();
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `<span>Copied to Clipboard!</span>`;
+        btn.classList.add('copied');
+        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Initialize display on load
+    window.onload = updatePrompt;
+  </script>
+</body>
+</html>

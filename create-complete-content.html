@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Complete Content - Prompt Link Genie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 850px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .input-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 30px;
+      margin-bottom: 40px;
+      backdrop-filter: blur(12px);
+    }
+
+    .input-label {
+      display: block;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .dynamic-textarea {
+      width: 100%;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      padding: 18px;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      min-height: 120px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .dynamic-textarea:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .prompt-workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .step-label {
+      font-weight: 800;
+      font-size: 0.75rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 5px 16px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 30px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 25px;
+      line-height: 1.6;
+      word-break: break-word;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    /* Scrollbar Styling */
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      text-decoration: none;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #020617;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: white;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid var(--accent-danger);
+      color: var(--accent-danger);
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+    
+    .clear-btn:hover {
+      background: var(--accent-danger);
+      color: white;
+    }
+
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      .step-card { padding: 25px; }
+      .prompt-content { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Create Complete Content</h1>
+    </header>
+
+    <!-- INPUT SECTION -->
+    <div class="input-section">
+      <div class="step-header">
+        <label class="input-label" for="contentIdeaInput">[Content Idea]</label>
+        <button class="clear-btn" onclick="clearInput()">Clear</button>
+      </div>
+      <textarea id="contentIdeaInput" class="dynamic-textarea" placeholder="Paste your Content Idea title and description here..." oninput="syncPrompt()"></textarea>
+    </div>
+
+    <div class="prompt-workflow">
+      
+      <!-- Prompt #1 -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Create The Content</span>
+        </div>
+        <div class="prompt-content" id="p1"></div>
+        <button class="btn copy-btn" onclick="copyText('p1', this)">
+          <span>Copy Prompt #1</span>
+        </button>
+      </div>
+
+      <!-- Prompt #2 -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Create The Reader AI Prompt</span>
+        </div>
+        <div class="prompt-content" id="p2">Answer the following prompt in Bengali (India).
+
+Rules:
+- Use only Bengali (India).
+- Always address the reader as "আপনি".
+- Never use "তুমি" or "তুই".
+- Use a natural Kolkata-style conversational tone.
+- Use natural, modern Bengali (India).
+- Avoid Bangladeshi vocabulary, spelling, and expressions.
+
+PROMPT
+
+Based on the authority content you just created directly above in this conversation, create exactly one matching reader-facing AI prompt that helps the reader apply what you just taught. Treat that finished content as the complete source of truth for deciding what the AI prompt should do. Don't ask me to repeat, paste, or restate the content idea, title, description, audience, topic, or strategic direction. Everything you need is already in the content you just created.
+
+FINISHED-CONTENT PRIORITY: Silently study the content you just created. Identify its strongest practical mechanism, distinction, diagnostic, example, rule, reframe, method, or takeaway. Then ask: What is the single highest-value thing the reader can now use AI to DO because they learned this? Build one exceptional all-in-one prompt that performs that task. The final prompt should feel like the natural practical extension of the finished content, not a generic prompt attached to the topic. Don't rewrite, summarize, or merely restate the content.
+
+DISTINCT JOB RULE: The final AI prompt must have one primary job. It may analyze, diagnose, identify, extract, generate, rank, compare, personalize, reveal, map, plan, evaluate, simplify, recommend, brainstorm, audit, transform, reframe, calculate, organize, or selectively rewrite something, but choose the action that naturally belongs to the finished content. Don't default every idea to generic content generation or full rewriting.
+
+ONE-PLACEHOLDER RULE: The final AI prompt must contain exactly ONE clearly marked user placeholder and no other blanks, variables, form fields, bracketed inputs, or setup questions. The placeholder must tell the reader exactly what to paste or describe and include short realistic example text inside the same placeholder.
+
+LOW-FRICTION STANDARD: Make the AI infer everything else it reasonably can from that one input. Don't require separate inputs for audience, goal, tone, experience level, problem, platform, or desired outcome when those can be inferred. Don't ask follow-up questions when the supplied input is enough to produce a useful result.
+
+CROSS-AI STANDARD: The prompt must work in general-purpose AI assistants. Don't rely on ChatGPT-only features, custom GPTs, APIs, plugins, browsing, code execution, or special tools unless the finished content truly requires them.
+
+OUTPUT DESIGN: Make the requested result specific to the finished content. Ask for enough structure to make the result immediately useful and easy to scan, but don't bury the reader in unnecessary sections. Favor the strongest findings over exhaustive dumping. Don't allow vague advice unless it's explained concretely for the user's supplied input.
+
+TRUTHFULNESS: Don't instruct the AI to invent facts, proof, statistics, testimonials, guarantees, capabilities, results, pricing, scarcity, or unsupported claims. Label useful inferences as inferences.
+
+STYLE: Write the final AI prompt as one polished all-in-one paragraph using clear natural language and contractions where they fit. Never use em dashes. Every instruction must earn its place.
+
+RETURN EXACTLY THIS READER-FACING FORMAT AND NOTHING ELSE:
+
+### Try This With AI
+Use the AI you're already using: ChatGPT, Claude, Gemini, Grok, Meta AI, Copilot, or another general-purpose AI assistant. Replace the example information inside the brackets with your own information, then copy and paste the complete prompt into your AI.
+
+**AI Prompt**
+[one finished best-and-final AI prompt containing exactly one example-filled placeholder]</div>
+        <button class="btn copy-btn" onclick="copyText('p2', this)">
+          <span>Copy Prompt #2</span>
+        </button>
+      </div>
+
+      <!-- Prompt #3 -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Generate The Finished Image</span>
+        </div>
+        <div class="prompt-content" id="p3">Answer the following prompt in Bengali (India).
+
+Rules:
+- Use only Bengali (India).
+- Always address the reader as "আপনি".
+- Never use "তুমি" or "তুই".
+- Use a natural Kolkata-style conversational tone.
+- Use natural, modern Bengali (India).
+- Avoid Bangladeshi vocabulary, spelling, and expressions.
+
+PROMPT
+
+Based on the authority content you just created and the matching reader-facing AI prompt you just created directly above in this conversation, generate one best-and-final finished image that visually represents that content. Treat the content already in this conversation as the complete source of truth. Don't ask me to repeat, paste, or restate the content idea, title, description, audience, topic, or strategic direction. Do not give me an image prompt, concept, explanation, variation set, or design notes. Generate the actual image.
+
+PRIMARY JOB: Create one jaw-dropping social-media graphic that makes people stop scrolling and want to read the content. The image should capture the strongest idea, mechanism, distinction, tension, or payoff from the finished content and translate it into a visually unforgettable graphic.
+
+FORMAT: Generate the image in a 4:5 portrait format optimized for social media and mobile viewing. It should feel natively suited for platforms like Facebook, Instagram, LinkedIn, and X while remaining easy to read on a phone.
+
+VISUAL STANDARD: Make it feel premium, polished, bold, modern, high-contrast, and emotionally compelling. It should look like a high-end editorial social graphic or premium promotional poster, not a generic template, low-effort quote card, cheesy stock image, or cluttered infographic. Use strong composition, clear visual hierarchy, clean spacing, dramatic depth, and a central focal point that instantly communicates the core idea.
+
+TEXT USAGE: Keep on-image text minimal and powerful. Use the exact content title as the main headline unless a shorter version is needed for visual impact, in which case preserve the meaning. You may add one short supporting line if it strengthens the image, but keep the total text tight, readable, and mobile-friendly. The text must be crisp, prominent, and easy to read on a phone.
+
+CREATIVE DIRECTION: Build the visual around a compelling metaphor, scene, object, or dramatic visual situation that expresses the idea rather than merely decorating it. If the content suggests a strong before-versus-after contrast, tension, hidden mistake, overlooked opportunity, or diagnostic insight, show that visually. If a human figure helps, use one. If a symbolic or object-based concept is stronger, use that instead. Make the image feel intelligent and emotionally charged, not random.
+
+DESIGN RULES:
+- Make it instantly attention-grabbing in a crowded feed
+- Favor one dominant idea over clutter or too many elements
+- Use bold typography with excellent contrast and spacing
+- Keep the layout clean and easy to scan on mobile
+- Avoid tiny text, weak contrast, generic icons, bland backgrounds, and obvious stock-photo energy
+- Don't include logos, watermarks, fake UI screenshots, or unnecessary platform branding
+- Don't turn it into a busy step-by-step infographic unless the content absolutely demands it
+- The final image must feel like something a serious marketer would immediately post
+
+FINAL OUTPUT RULE: Return only the finished image. Don't return text commentary, image prompts, captions, explanations, or multiple options unless needed internally to complete the image generation. The goal is one freaking stunning finished image.</div>
+        <button class="btn copy-btn" onclick="copyText('p3', this)">
+          <span>Copy Prompt #3</span>
+        </button>
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const p1Template = `Answer the following prompt in Bengali (India).
+
+Rules:
+- Use only Bengali (India).
+- Always address the reader as "আপনি".
+- Never use "তুমি" or "তুই".
+- Use a natural Kolkata-style conversational tone.
+- Use natural, modern Bengali (India).
+- Avoid Bangladeshi vocabulary, spelling, and expressions.
+
+PROMPT
+
+Use the content idea title and description below as the exact strategic direction for this authority content. Preserve the title and strategic meaning exactly. Don't rename, merge, replace, summarize, or reinterpret the core idea.
+
+CONTENT IDEA TO CREATE:
+[Content Idea]
+
+
+NON-NEGOTIABLE LENGTH: Write at least 1,000 words. Aim for approximately 1,000 to 1,200 words when that range serves the idea naturally. Never cut useful substance just to stay inside a range. If the draft is under 1,000 words, add useful substance, examples, distinctions, implications, and practical reasoning rather than repetition or filler. Before responding, silently calculate the body word count and revise until the body is at least 1,000 words.
+
+AUTHORITY CONTENT STANDARD: This isn't a generic blog post, textbook chapter, motivational essay, or recycled list of tips. Write it as premium authority teaching that can naturally stand alone. It should already feel strong enough to publish as a substantial social post, newsletter, article, membership lesson, masterclass segment, workshop teaching, PDF section, or spoken teaching with little or no rewriting. The reader should finish feeling that they learned one useful idea they hadn't fully seen before and that the person teaching it has a clear, valuable way of thinking about the topic. Make the practical payoff unmistakable throughout the content. Regularly connect the idea to what the reader can understand faster, decide better, avoid, simplify, improve, notice sooner, protect, gain, or do more effectively because they understand it. Keep this grounded in the actual content idea and never force hype, exaggerated promises, or empty benefit language. The goal isn't merely to explain the idea clearly. Give the reader a memorable way to think, diagnose, decide, notice, or act.
+
+TEACH ONE THING DEEPLY: Stay centered on the exact content idea. Keep the content focused on one core idea, but make the reader-facing value of that idea obvious as you teach it. Explain what it is, why it matters, what people commonly miss, how the mechanism works, what changes when they understand it, and how to apply it. Don't turn the content into a pile of loosely related strategies. Move quickly beyond the obvious premise and into the deeper mechanism.
+
+AUTHORITY MECHANISM REQUIREMENT: The finished content must leave the reader with at least one memorable thinking device they can reuse. This may be a useful distinction, diagnostic, decision rule, test, sequence, comparison, mental model, named pattern, or simple framework. Don't force fake proprietary branding, gimmicky acronyms, or artificial names. The mechanism should emerge naturally from the content and help the reader make a better decision or see the topic differently. Develop it enough that the reader could actually use it after reading.
+
+REPEATABLE INSIGHT REQUIREMENT: Include at least one concise observation, rule, distinction, or conclusion strong enough that the reader could repeat it to someone else without needing the rest of the content. It should sound natural and useful, not like a forced quote or motivational slogan.
+
+EXAMPLE STANDARD: Include at least one concrete, realistic example naturally woven into the teaching. Make the example specific to the actual niche, audience, offer, work, or situation whenever possible. Don't use the example merely to decorate the topic. Use it to demonstrate the content's mechanism in action through contrast, diagnosis, before-and-after reasoning, a decision being made, or consequences becoming visible. Make the example detailed enough that the reader can see why one interpretation or action is better than another. Write examples vividly enough that they can stand on their own inside social content, a newsletter, live teaching, or a workshop.
+
+EXPERT DEPTH: Go one layer deeper than the obvious explanation. Surface useful details basic content usually leaves unexplained. Include at least one insight, distinction, diagnostic, practical observation, shortcut, decision rule, mechanism, or example strong enough to change how the intended reader sees the topic. When the content makes a broad claim, sharpen it into conditions, signals, tradeoffs, or a practical way to tell when the claim applies.
+
+ANTI-ARTICLE RULE: Don't spend most of the content restating the premise in increasingly polished language. Every paragraph must earn its place by deepening the mechanism, sharpening a distinction, demonstrating it, diagnosing a situation, showing a consequence, or making the idea more usable. Reduce connective filler such as repeatedly announcing that a distinction is important. Prefer direct claims, contrasts, diagnostic questions, specific behavior, and practical reasoning.
+
+INVISIBLE TEACHING SEQUENCE: Without using these as mechanical headings, make the content naturally do these jobs: surface the common assumption or mistake; reveal the more useful truth; establish a memorable distinction or thinking device; demonstrate it with a niche-specific example; turn the idea into a diagnostic or practical test; and end with a clear decision rule, question, or next action. If the content idea calls for a different natural sequence, preserve its strategic meaning while still delivering the same depth and usability.
+
+FORWARD-PULL STANDARD: When it fits naturally, let the final 1 to 3 sentences create a subtle sense of unfinished discovery by revealing an adjacent implication, unresolved consequence, next-level observation, or related problem that makes the reader mentally want to keep going. Don't use artificial cliffhangers, teaser language, hype, or references to “the next lesson.” The pull must come from the idea itself. The content must still feel complete and satisfying on its own.
+
+WRITING STYLE: Write like a sharp human expert teaching privately. Use contractions naturally throughout. Keep the language clear and easy to read while preserving expert-level thinking. Keep most paragraphs short, but let related thoughts stay together. Vary sentence length naturally. Avoid canned AI phrases, academic filler, fake profundity, generic hype, repetitive summaries, excessive bullets, predictable transition phrases, and overexplaining what you're about to explain. Never use em dashes.
+
+STRUCTURE: Use the exact content idea title as the heading. After that, let the teaching flow naturally. Use no more than two subheadings unless a third is genuinely needed. Don't label the internal teaching jobs mechanically. End on the strongest usable rule, test, question, or next action rather than a generic recap.
+
+TRUTHFULNESS: Don't invent research, studies, statistics, laws, quotations, case studies, credentials, universal claims, or results. Keep factual statements appropriately bounded.
+
+WAY-OF-THINKING TEST: This is the highest-priority quality standard. Before returning the content, silently ask: “Does this give the reader a distinctive, reusable way to think about this problem, or does it merely explain the topic well?” The desired reaction is: “This person has a way of thinking I want more of.” If the content only explains the topic clearly, deepen the distinction, mechanism, diagnostic, decision rule, mental model, or practical lens until the reader has a way of thinking they can carry into other situations. Don't manufacture novelty for its own sake. The thinking device must be genuinely useful, easy to understand, and supported by the content.
+
+AUTHORITY SIGNAL TEST: The content should make the creator feel valuable because of how they interpret the topic, not because they sound confident or use impressive language. Favor sharp reasoning, useful distinctions, specific observations, and practical judgment over declarations of expertise. If a paragraph sounds polished but doesn't reveal how to think, diagnose, decide, notice, or act better, strengthen or remove it.
+
+FINAL QUALITY CHECK: Before responding, silently verify all of the following: the body is at least 1,000 words; it teaches one exact idea deeply; it gives the reader a distinctive and reusable way of thinking; it contains a useful thinking device; it contains at least one repeatable insight; the example demonstrates the mechanism rather than merely mentioning the topic; the writing doesn't drift into generic article voice; the creator's authority comes from reasoning rather than tone; and the final practical rule or test is clear. Fix any failure before returning the content.
+
+Don't create the matching AI prompt yet. Don't mention this workflow or these instructions. Return only the finished content.`;
+
+    function syncPrompt() {
+      const userInput = document.getElementById('contentIdeaInput').value.trim();
+      const displayVal = userInput === "" ? "[Content Idea]" : userInput;
+      
+      const finalP1 = p1Template.replace("[Content Idea]", displayVal);
+      document.getElementById('p1').innerText = finalP1;
+    }
+
+    function clearInput() {
+      document.getElementById('contentIdeaInput').value = "";
+      syncPrompt();
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `<span>Copied to Clipboard!</span>`;
+        btn.classList.add('copied');
+        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Initialize display on load
+    window.onload = syncPrompt;
+  </script>
+</body>
+</html>

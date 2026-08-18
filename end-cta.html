@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>End CTA - Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 850px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .prompt-workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .step-label {
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 5px 16px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid var(--accent-danger);
+      color: var(--accent-danger);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: var(--accent-danger);
+      color: white;
+    }
+
+    label {
+      display: block;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .dynamic-input {
+      width: 100%;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      padding: 15px;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .dynamic-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 30px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 25px;
+      line-height: 1.6;
+      word-break: break-word;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    /* Scrollbar Styling */
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      text-decoration: none;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #020617;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: white;
+    }
+
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      .step-card { padding: 25px; }
+      .prompt-content { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>End CTA</h1>
+    </header>
+
+    <div class="prompt-workflow">
+      
+      <!-- Input Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Configuration</span>
+          <button class="clear-btn" onclick="clearInput()">Clear</button>
+        </div>
+        <label for="urlInput">[URL of Lead Magnet]</label>
+        <input type="text" id="urlInput" class="dynamic-input" placeholder="Paste the Lead Magnet URL here..." oninput="updatePrompt()">
+      </div>
+
+      <!-- Result Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Generated Prompt</span>
+        </div>
+        <div class="prompt-content" id="p1"></div>
+        <button class="btn copy-btn" onclick="copyText('p1', this)">
+          <span>Copy Full Prompt</span>
+        </button>
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const template = `একই conversation-এ ইতিমধ্যে তৈরি করা **Authority Content**-কে সম্পূর্ণ source of truth হিসেবে ব্যবহার করুন। এখন আপনার একমাত্র কাজ হল ওই Authority Content-এর শেষে বসানোর জন্য একটি সংক্ষিপ্ত, natural এবং reader-facing **End CTA** তৈরি করা। Authority Content-এর title, teaching, reasoning, examples, distinctions, conclusions বা core message পরিবর্তন, পুনরাবৃত্তি, সম্প্রসারণ বা reinterpret করবেন না। নতুন কোনও claim, idea, example, benefit বা teaching point যোগ করবেন না। CTA-এর কাজ content-এর teaching আবার করা নয়; content পড়ার পরে পাঠককে সেই ধারণাটি নিজের ক্ষেত্রে প্রয়োগ করার একটি স্বাভাবিক পরবর্তী পদক্ষেপ দেখানো। প্রথমে silently নির্ধারণ করুন, এই content-এর মূল ধারণাটি নিজের ক্ষেত্রে পরীক্ষা বা প্রয়োগ করতে পাঠক বাস্তবে কী একটি ছোট, meaningful কাজ করতে পারেন। সেই কাজটিকেই CTA-এর কেন্দ্র করুন। CTA-টি এমনভাবে লিখুন যাতে মনে হয় এটি content-এর স্বাভাবিক পরিণতি, আলাদা করে জুড়ে দেওয়া promotional message নয়। যদি একই conversation-এ এই Authority Content-এর জন্য একটি matching reader-facing AI Prompt বা Lead Magnet ইতিমধ্যে তৈরি হয়ে থাকে, তাহলে সেটিকে সেই practical next action-এর tool হিসেবে ব্যবহার করুন এবং এই URL-টি দিন: **[URL of Lead Magnet]**। তবে Prompt, Lead Magnet, তার বৈশিষ্ট্য, ব্যবহারের নিয়ম বা তৈরি করার প্রক্রিয়া বিস্তারিতভাবে ব্যাখ্যা করবেন না। শুধু reader-কে স্বাভাবিকভাবে জানাবেন যে তিনি চাইলে ready-to-use resource ব্যবহার করে এখনই ধারণাটি নিজের ক্ষেত্রে প্রয়োগ করতে পারেন। যদি একই conversation-এ matching AI Prompt বা Lead Magnet তৈরি না হয়ে থাকে, তাহলে কোনও resource, URL বা তার অস্তিত্বের কথা উল্লেখ করবেন না। CTA-টি সাধারণত ৪০-৭০ শব্দের মধ্যে রাখুন এবং সর্বোচ্চ ২টি ছোট paragraph ব্যবহার করুন। সবচেয়ে স্বাভাবিক কাঠামো হবে: **শেষ insight-এর একটি সংক্ষিপ্ত echo → নিজের ক্ষেত্রে প্রয়োগের invitation → প্রাসঙ্গিক resource থাকলে তার দিকে natural bridge**। ভাষা হবে বাংলা (India), স্বাভাবিক আধুনিক কলকাতার বাংলা, conversational কিন্তু বুদ্ধিদীপ্ত। সর্বত্র “আপনি” ব্যবহার করবেন। “তুমি” বা “তুই” ব্যবহার করবেন না। Bangladeshi vocabulary, spelling বা expression ব্যবহার করবেন না। Clickbait, exaggerated promise, urgency, scarcity, generic marketing language, engagement bait, “কমেন্ট করুন”, “শেয়ার করুন”, “লাইক করুন”, “আরও জানতে এখানে ক্লিক করুন” বা অনুরূপ generic CTA ব্যবহার করবেন না। “Free PDF”, “Lead Magnet”, “Download Now” ইত্যাদি promotional शब्द ব্যবহার করবেন না, যদি না resource-এর বাস্তব নামের অংশ হিসেবে সেগুলি প্রয়োজন হয়। CTA-তে পাঠককে এমন কোনও কাজ করতে বলবেন না যা Authority Content-এর মূল ধারণার সঙ্গে সরাসরি সম্পর্কিত নয়। সবচেয়ে গুরুত্বপূর্ণ নিয়ম হল: **Content মানুষকে বুঝিয়েছে; CTA তাকে এবার নিজের ক্ষেত্রে পরীক্ষা করতে নিয়ে যাবে।** CTA-তে নতুন কিছু শেখানোর চেষ্টা করবেন না এবং content-এর সবচেয়ে গুরুত্বপূর্ণ conclusion আগেই পুরোপুরি প্রকাশ করবেন না। শেষে silently যাচাই করুন: CTA কি এই নির্দিষ্ট content-এর স্বাভাবিক next action তৈরি করছে, পাঠককে নিজের ক্ষেত্রে প্রয়োগের দিকে নিয়ে যাচ্ছে, matching resource থাকলে তার দিকে natural bridge তৈরি করছে, এবং Authority Content-এর teaching-কে অপ্রয়োজনীয়ভাবে পুনরাবৃত্তি করছে না? সব ঠিক থাকলে শুধু final End CTA-টিই দিন। কোনও heading, explanation, analysis, alternative version বা অতিরিক্ত মন্তব্য দেবেন না।`;
+
+    function updatePrompt() {
+      const userInput = document.getElementById('urlInput').value.trim() || "[URL of Lead Magnet]";
+      const finalPrompt = template.replace("[URL of Lead Magnet]", userInput);
+      document.getElementById('p1').innerText = finalPrompt;
+    }
+
+    function clearInput() {
+      document.getElementById('urlInput').value = "";
+      updatePrompt();
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `<span>Copied to Clipboard!</span>`;
+        btn.classList.add('copied');
+        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Initialize display on load
+    window.onload = updatePrompt;
+  </script>
+</body>
+</html>

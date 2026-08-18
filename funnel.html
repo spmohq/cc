@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Strategy Guide</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --border-color: #ddd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        blockquote {
+            background: #eef7ff;
+            border-left: 5px solid var(--accent-color);
+            margin: 20px 0;
+            padding: 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        /* Responsive Table Container */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+            background: white;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Prompt Box Styling */
+        .prompt-box {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            position: relative;
+            margin: 20px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: sans-serif;
+        }
+
+        .copy-btn:hover {
+            background: #2980b9;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <p>হ্যাঁ। এই তিনটি জিনিস আসলে **তিনটি আলাদা কাজের জন্য তৈরি হয়েছে**। সবচেয়ে গুরুত্বপূর্ণ বিষয় হল, এগুলোকে একই জায়গায় একসঙ্গে গুঁজে না দিয়ে **একটি Content Package-এর তিনটি স্তর** হিসেবে ব্যবহার করা।</p>
+
+    <p>আমি এভাবে দেখব:</p>
+
+    <blockquote>
+        Social Media Image → Content → AI Prompt<br>
+        Attention → Understanding → Action
+    </blockquote>
+
+    <p>অর্থাৎ, ছবিটি মানুষকে থামাবে, কনটেন্ট তাকে ভাবাবে, আর প্রম্পট তাকে নিজে করে দেখাবে।</p>
+
+    <h2>১. Social Media Image: মানুষের স্ক্রল থামানোর জন্য</h2>
+
+    <p>আমরা যে 4:5 ইমেজটি তৈরি করেছি, সেটার প্রধান কাজ **শেখানো নয়**।</p>
+
+    <p>এর কাজ হল:</p>
+
+    <p><strong>“এই বিষয়টা কী?” জানতে মানুষকে থামানো।</strong></p>
+
+    <p>ছবিতে আমরা মূল ধারণাটাই দৃশ্যমান করেছি:</p>
+
+    <blockquote>
+        একই অংক → দুটো পদ্ধতি → কোনটা আপনার জন্য ভালো?
+    </blockquote>
+
+    <p>এটা Facebook, Instagram, LinkedIn-এর মতো জায়গায় ব্যবহার করার জন্য সবচেয়ে উপযুক্ত।</p>
+
+    <h3>Facebook-এ কীভাবে ব্যবহার করবেন</h3>
+
+    <p>আমি হলে Facebook-এ এটাকে একটি **image-led post** করতাম।</p>
+
+    <p>অর্থাৎ:</p>
+
+    <p><strong>[ইমেজ]</strong></p>
+
+    <p>তার নিচে খুব ছোট একটি লেখা:</p>
+
+    <div class="prompt-box" id="fb-copy">
+        <button class="copy-btn" onclick="copyText('fb-copy')">Copy Prompt</button>
+একই অংকের উত্তর ঠিক হলেই কাজ শেষ নয়। 
+AI-কে দিয়ে একই অংক দু’ভাবে করিয়ে দেখুন।
+
+কোন পদ্ধতিতে আপনি বেশি পরিষ্কারভাবে বুঝছেন, কোথায় ভুলের সম্ভাবনা কম, আর কোন পদ্ধতিটা অংক একটু বদলালেও কাজে লাগবে, সেটাই আসল প্রশ্ন।
+
+পুরো বিষয়টা জানতে নিচের কনটেন্টটি পড়ুন।
+    </div>
+
+    <p>তারপর আপনি আপনার **সম্পূর্ণ authority content-এর দিকে পাঠাবেন**।</p>
+
+    <p>এখানে একটা গুরুত্বপূর্ণ বিষয় আছে:</p>
+
+    <p><strong>ছবিটাকে পুরো কনটেন্ট বানাবেন না।</strong></p>
+
+    <p>ছবিতে সব উত্তর দিয়ে দিলে মানুষ আর কনটেন্ট পড়ার প্রয়োজন অনুভব করবে না।</p>
+
+    <p>ছবির কাজ: <strong>“আমার এই সমস্যাটা আছে।”</strong></p>
+    <p>কনটেন্টের কাজ: <strong>“আচ্ছা, সমস্যাটা আসলে এইভাবে দেখতে হয়!”</strong></p>
+
+    <hr>
+
+    <h2>২. Content: আপনার Authority তৈরি করার জায়গা</h2>
+
+    <p>আমরা যে প্রায় ১,০০০+ শব্দের কনটেন্ট তৈরি করেছি, সেটার কাজ একেবারে আলাদা।</p>
+
+    <p>এটা Social Media Image-এর caption হিসেবে ব্যবহার করার মতো নয়।</p>
+
+    <p>এটা আপনার **মূল teaching asset**।</p>
+
+    <p>এখানে আপনি শুধু বলছেন না যে:</p>
+
+    <blockquote>
+        “একই অংক দু’ভাবে করুন।”
+    </blockquote>
+
+    <p>আপনি দেখিয়েছেন কেন **দ্রুত পদ্ধতি = সবসময় ভালো পদ্ধতি নয়**।</p>
+
+    <p>এবং সবচেয়ে গুরুত্বপূর্ণভাবে আমরা একটা reusable diagnostic তৈরি করেছি:</p>
+
+    <h3>“আমি কি বুঝেছি?”</h3>
+    <h3>“আমি কি নিজে করতে পারি?”</h3>
+    <h3>“অংক বদলালেও কি করতে পারব?”</h3>
+
+    <p>এই তিনটি প্রশ্নই আসলে কনটেন্টটির সবচেয়ে মূল্যবান অংশ।</p>
+
+    <p>তাই এই কনটেন্টটি আপনি রাখতে পারেন:</p>
+    <ul>
+        <li>আপনার Website/Blog-এ</li>
+        <li>Newsletter-এ</li>
+        <li>Membership content হিসেবে</li>
+        <li>একটি দীর্ঘ Facebook article/post হিসেবে</li>
+        <li>ভবিষ্যতে PDF/lesson হিসেবে</li>
+        <li>YouTube ভিডিওর script হিসেবে</li>
+        <li>অথবা আপনার educational content library-র একটি evergreen lesson হিসেবে</li>
+    </ul>
+
+    <h3>আমার পছন্দের ব্যবহার</h3>
+
+    <p>আপনার ক্ষেত্রে আমি এটাকে **একটি মূল evergreen article/lesson** হিসেবে রাখব।</p>
+
+    <p>তারপর Facebook-এ মানুষকে সেখানে নিয়ে যাব।</p>
+
+    <p>কারণ আপনার Facebook post-এর কাজ হওয়া উচিত:</p>
+
+    <blockquote>
+        Curiosity তৈরি করা
+    </blockquote>
+
+    <p>আর মূল content-এর কাজ:</p>
+
+    <blockquote>
+        Understanding তৈরি করা
+    </blockquote>
+
+    <p>এখানে আপনার authority তৈরি হয়।</p>
+
+    <hr>
+
+    <h2>৩. AI Prompt: শেখানো নয়, “করে দেখানো”</h2>
+
+    <p>এবার সবচেয়ে মজার অংশ।</p>
+
+    <p>আমরা যে AI prompt তৈরি করেছি, সেটা আবার আলাদা ধরনের asset।</p>
+
+    <p>এটার কাজ হল পাঠককে বলা:</p>
+
+    <blockquote>
+        “আপনি যা পড়লেন, এবার নিজের অংকে এটা করে দেখুন।”
+    </blockquote>
+
+    <p>অর্থাৎ এটি **Action Layer**।</p>
+
+    <p>একজন পাঠক আপনার content পড়লেন।</p>
+
+    <p>তিনি বুঝলেন:</p>
+
+    <blockquote>
+        “ওহ, আমি এতদিন শুধু উত্তর দেখতাম। আসলে আমাকে পদ্ধতিটা পরীক্ষা করতে হবে।”
+    </blockquote>
+
+    <p>এবার আপনি তাঁকে AI Prompt দিলেন।</p>
+
+    <p>তিনি নিজের অংক বসিয়ে AI-তে চালালেন।</p>
+
+    <p>এখন তিনি নিজের চোখে দেখতে পেলেন:</p>
+    <ul>
+        <li>প্রচলিত পদ্ধতি</li>
+        <li>দ্রুত পদ্ধতি</li>
+        <li>ধাপের পার্থক্য</li>
+        <li>ভুলের সম্ভাবনা</li>
+        <li>বোঝার সুবিধা</li>
+        <li>কোন পদ্ধতি তাঁর জন্য বেশি কার্যকর</li>
+    </ul>
+
+    <p>এখানে একটা খুব গুরুত্বপূর্ণ পরিবর্তন হচ্ছে।</p>
+
+    <p><strong>আপনি আর শুধু একটি ধারণা শেখাচ্ছেন না। আপনি পাঠককে সেই ধারণা দিয়ে নিজের অংক পরীক্ষা করার ক্ষমতা দিচ্ছেন।</strong></p>
+
+    <p>এটাই Prompt-এর আসল মূল্য।</p>
+
+    <hr>
+
+    <h2>তাহলে তিনটিকে একসঙ্গে কীভাবে ব্যবহার করবেন?</h2>
+
+    <p>আমি আপনার জন্য এটাকে একটি খুব সহজ **Content Flow** হিসেবে সাজাব।</p>
+
+    <h3>ধাপ ১: Facebook</h3>
+    <p><strong>Social Image</strong></p>
+    <p>↓</p>
+    <p>ছোট curiosity-driven copy</p>
+    <p>↓</p>
+    <p><strong>“একই অংককে দু’ভাবে দেখলে কী বদলে যায়?”</strong></p>
+    <p>↓</p>
+    <p>মূল Content-এর দিকে পাঠান।</p>
+
+    <h3>ধাপ ২: মূল Content</h3>
+    <p>পাঠক বিস্তারিত বিষয়টি পড়বে।</p>
+    <p>এখানে সে বুঝবে:</p>
+    <blockquote>
+        “সেরা পদ্ধতি মানেই সবচেয়ে দ্রুত পদ্ধতি নয়।”
+    </blockquote>
+    <p>তারপর আপনি তাকে তিনটি প্রশ্ন দেবেন:</p>
+    <p><strong>আমি কি বুঝেছি?</strong><br>
+    <strong>আমি কি নিজে করতে পারি?</strong><br>
+    <strong>অংক বদলালেও কি করতে পারব?</strong></p>
+    <p>এখানে তার **thinking shift** হবে।</p>
+
+    <h3>ধাপ ৩: AI Prompt</h3>
+    <p>এরপর বলবেন:</p>
+    <blockquote>
+        এবার নিজের একটি অংকে বিষয়টা পরীক্ষা করে দেখুন।
+    </blockquote>
+    <p>তারপর আমাদের তৈরি AI Prompt দেবেন।</p>
+    <p>এখানে পাঠক passive reader থেকে **active learner** হয়ে যাবে।</p>
+
+    <hr>
+
+    <h2>কিন্তু Facebook-এ কি তিনটিই দেবেন?</h2>
+
+    <p><strong>না।</strong></p>
+
+    <p>এটাই আমি বিশেষভাবে বলব।</p>
+
+    <p>একটি Facebook post-এর মধ্যে একসঙ্গে:</p>
+    <ul>
+        <li>বড় ছবি</li>
+        <li>১,০০০ শব্দের article</li>
+        <li>সম্পূর্ণ AI prompt</li>
+    </ul>
+    <p>দিলে মূল ধারণাটাই দুর্বল হয়ে যেতে পারে।</p>
+
+    <p>বরং **একই content-এর তিনটি delivery layer** রাখুন।</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Asset</th>
+                    <th>মূল কাজ</th>
+                    <th>কোথায় ব্যবহার</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Social Media Image</td>
+                    <td>Attention</td>
+                    <td>Facebook, Instagram, LinkedIn</td>
+                </tr>
+                <tr>
+                    <td>Authority Content</td>
+                    <td>Understanding</td>
+                    <td>Blog, Website, Newsletter, Membership</td>
+                </tr>
+                <tr>
+                    <td>AI Prompt</td>
+                    <td>Action</td>
+                    <td>Content-এর শেষে, downloadable resource বা comment/CTA</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <hr>
+
+    <h2>সবচেয়ে শক্তিশালী ব্যবহার: Content-এর শেষে Prompt</h2>
+
+    <p>আমি আপনার ক্ষেত্রে এটাকেই সবচেয়ে বেশি গুরুত্ব দেব।</p>
+
+    <p>মূল কনটেন্ট শেষ হওয়ার পরে একটি ছোট অংশ থাকবে:</p>
+
+    <h3>এবার নিজের অংকে পরীক্ষা করে দেখুন</h3>
+
+    <p>আপনি যে অংকটি এখন করছেন, সেটি AI-কে দু’ভাবে করিয়ে দেখুন। শুধু উত্তর মিলছে কি না দেখবেন না। দেখুন, কোন পদ্ধতিতে আপনি **বুঝতে পারছেন, নিজে করতে পারছেন এবং অংক বদলালেও পারছেন**।</p>
+
+    <p>তারপর:</p>
+
+    <p><strong>AI Prompt</strong></p>
+
+    <div class="prompt-box" id="main-ai-prompt">
+        <button class="copy-btn" onclick="copyText('main-ai-prompt')">Copy Prompt</button>
+[আমাদের তৈরি সম্পূর্ণ prompt]
+    </div>
+
+    <p>এতে পুরো content একটা সুন্দর **closed learning loop** তৈরি করে:</p>
+
+    <p><strong>দেখুন → বুঝুন → পরীক্ষা করুন → নিজের জন্য সিদ্ধান্ত নিন</strong></p>
+
+    <p>এটা সাধারণ “AI prompt” নয়।</p>
+
+    <p>এটা আপনার content-এর **practical extension**।</p>
+
+    <hr>
+
+    <h2>আর একটা গুরুত্বপূর্ণ বিষয়</h2>
+
+    <p>এই তিনটি asset-এর মধ্যে সবচেয়ে বেশি মূল্যবান কোনটা?</p>
+
+    <p>আমার মতে, **তিনটিই নয়, তাদের সম্পর্কটাই সবচেয়ে মূল্যবান।**</p>
+
+    <p>কারণ আপনি চাইলে আলাদা আলাদা করে এগুলো ব্যবহার করতে পারেন।</p>
+
+    <p>কিন্তু একসঙ্গে ব্যবহার করলে একটা সম্পূর্ণ learning journey তৈরি হয়:</p>
+
+    <h3>১. Image বলে:</h3>
+    <p>“একই অংক অন্যভাবে দেখেছেন?”</p>
+
+    <h3>২. Content বলে:</h3>
+    <p>“কোন পদ্ধতি ভালো, সেটা শুধু দ্রুততা দিয়ে বিচার করা যায় না।”</p>
+
+    <h3>৩. Prompt বলে:</h3>
+    <p>“এবার নিজের অংকে সেটা পরীক্ষা করে দেখুন।”</p>
+
+    <p>এখানে আপনার content শুধু তথ্য দেয়নি।</p>
+
+    <p>এটা পাঠকের **দেখার ধরন বদলেছে**, তারপর তাকে নিজের ক্ষেত্রে সেটি প্রয়োগ করার একটি উপায় দিয়েছে।</p>
+
+    <hr>
+
+    <h2>আপনার জন্য আমি এটাকে এইভাবে মনে রাখার পরামর্শ দেব</h2>
+
+    <blockquote>
+        Image = Stop<br>
+        Content = Think<br>
+        Prompt = Try
+    </blockquote>
+
+    <p>অথবা আরও একটু গভীরভাবে:</p>
+
+    <blockquote>
+        ছবি মানুষকে থামাবে।<br>
+        কনটেন্ট মানুষকে ভাবাবে।<br>
+        প্রম্পট মানুষকে নিজে করে দেখতে দেবে।
+    </blockquote>
+
+    <p>এই তিনটি একসঙ্গে থাকলেই একটি সাধারণ Social Media Content একটি **পূর্ণাঙ্গ learning content package** হয়ে ওঠে।</p>
+
+    <p>আর এখানেই ভবিষ্যতে আপনি একটি বড় সুবিধা পাবেন। একই মূল ধারণা থেকে আপনি শুধু একটি Facebook post তৈরি করবেন না, বরং **একটি Image + একটি Authority Content + একটি Practical AI Prompt** তৈরি করে একটি সম্পূর্ণ evergreen content asset বানাতে পারবেন।</p>
+</div>
+
+<script>
+    function copyText(elementId) {
+        const element = document.getElementById(elementId);
+        // Clone element to remove the button text from the copy
+        const clone = element.cloneNode(true);
+        const btn = clone.querySelector('.copy-btn');
+        if (btn) btn.remove();
+        
+        const textToCopy = clone.innerText.trim();
+        
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const originalBtn = element.querySelector('.copy-btn');
+            const originalText = originalBtn.innerText;
+            originalBtn.innerText = "Copied!";
+            setTimeout(() => {
+                originalBtn.innerText = originalText;
+            }, 2000);
+        }).catch(err => {
+            console.error('Error copying text: ', err);
+        });
+    }
+</script>
+
+</body>
+</html>
