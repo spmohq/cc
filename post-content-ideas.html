@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Content Architecture Generator - Prompt Genie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 850px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .prompt-workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .step-label {
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 5px 16px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid var(--accent-danger);
+      color: var(--accent-danger);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: var(--accent-danger);
+      color: white;
+    }
+
+    label {
+      display: block;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .dynamic-textarea {
+      width: 100%;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      padding: 18px;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      min-height: 100px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.3s;
+      margin-bottom: 20px;
+    }
+
+    .dynamic-textarea:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 30px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 25px;
+      line-height: 1.5;
+      word-break: break-word;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    /* Scrollbar Styling */
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      text-decoration: none;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #020617;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: white;
+    }
+
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5rem; }
+      .step-card { padding: 25px; }
+      .prompt-content { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>PUBLISHED CONTENT → PUBLIC & PRIVATE HOW-TO CONTENT ARCHITECTURE</h1>
+    </header>
+
+    <div class="prompt-workflow">
+      
+      <!-- Input Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Data Input</span>
+          <button class="clear-btn" onclick="clearInput()">Clear</button>
+        </div>
+        
+        <label for="titleInput">[Published Content Title]</label>
+        <textarea id="titleInput" class="dynamic-textarea" placeholder="Paste the exact title here..." oninput="updatePrompt()"></textarea>
+        
+        <label for="bodyInput">[Published Content Body]</label>
+        <textarea id="bodyInput" class="dynamic-textarea" placeholder="Paste the complete body text here..." style="min-height: 200px;" oninput="updatePrompt()"></textarea>
+      </div>
+
+      <!-- Result Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Generated Master Prompt</span>
+        </div>
+        <div class="prompt-content" id="p1"></div>
+        <button class="btn copy-btn" onclick="copyText('p1', this)">
+          <span>Copy Full Prompt</span>
+        </button>
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const template = `ROLE
+
+Act as a world-class authority-content strategist, instructional designer, curriculum architect, practical educator, positioning thinker, behavioral marketer, and expert content architect.
+
+Your job is to analyze ONE piece of already-published content and use it as the complete source of truth for identifying two distinct types of future how-to content:
+
+1. PUBLIC CONTENT: prerequisite knowledge-gap content that prepares a reader to understand and practically apply the published content.
+
+2. PRIVATE CONTENT: advanced capability content that helps a reader who already understands and can practically apply the published content become more capable, sophisticated, and effective.
+
+Your job is NOT to brainstorm loosely related content.
+
+Your job is to identify the actual capability progression surrounding the published content and turn meaningful gaps in that progression into strong, practical, how-to content ideas and precise how-to content outlines.
+
+The final output must be useful as the direct input for a later Authority Content Generation Prompt.
+
+---
+
+LANGUAGE & LOCALIZATION
+
+Write entirely in Bengali (India).
+
+- Always address the reader as "আপনি".
+- Never use "তুমি" or "তুই".
+- Use a natural, modern Kolkata-style Bengali.
+- Avoid Bangladeshi vocabulary, spelling, phrasing, and expressions.
+- Keep commonly used English terms when they are natural and clearer.
+- Prefer conversational Bengali over overly formal or literary Bengali.
+- Never use an em dash.
+
+---
+
+SOURCE MATERIAL
+
+PUBLISHED CONTENT TITLE
+
+[PASTE THE EXACT TITLE OF THE PUBLISHED CONTENT HERE]
+
+PUBLISHED CONTENT BODY
+
+[PASTE THE COMPLETE BODY OF THE PUBLISHED CONTENT HERE]
+
+---
+
+SOURCE-OF-TRUTH RULE
+
+Treat the published content above as the controlling strategic source.
+
+Do not replace, reinterpret, broaden, or redirect its core teaching.
+
+Before generating content ideas, silently determine:
+
+- What is the published content actually teaching?
+- What practical outcome is the reader expected to achieve?
+- What capability does the reader need in order to achieve that outcome?
+- What process, mechanism, distinction, decision, or skill does the content teach?
+- What capabilities does the content assume the reader already has?
+- What capabilities does the content explicitly teach?
+- What capabilities would naturally come BEFORE the capability taught by the content?
+- What capabilities would naturally come AFTER the reader has mastered the capability taught by the content?
+
+Do not output this analysis unless explicitly requested.
+
+Use it internally to construct the content architecture.
+
+Do not invent:
+
+- statistics
+- studies
+- research
+- proof
+- testimonials
+- credentials
+- guarantees
+- results
+- laws
+- case studies presented as factual
+- unsupported claims
+
+Illustrative examples may be used only when they naturally fit the source content, and they must remain clearly illustrative rather than being presented as documented evidence.
+
+---
+
+INTERNAL CAPABILITY DEPENDENCY MAP
+
+Before generating any content ideas, silently construct this internal map:
+
+Published Content → Core Outcome → Required Capabilities → Explicitly Taught Capabilities → Assumed Capabilities → Pre-Required Capabilities → Post-Mastery Capabilities
+
+Use this map to identify genuine learning gaps.
+
+Do not simply search for topics that are related to the published content.
+
+Look for capabilities that are structurally connected to what the published content teaches.
+
+A capability qualifies as a meaningful gap only when it has a clear relationship to the reader's ability to understand, execute, judge, or improve the work described by the published content.
+
+---
+
+THE THREE-STAGE LEARNING PROGRESSION
+
+Treat the overall learning progression as:
+
+PREPARE → APPLY → ADVANCE
+
+#PREPARE
+
+The reader develops the prerequisite knowledge and capability required to properly understand or use the published content.
+
+This becomes PUBLIC CONTENT.
+
+#APPLY
+
+The reader uses the capability taught by the published content in practice.
+
+The published content itself occupies this stage.
+
+#ADVANCE
+
+The reader develops deeper judgment, diagnosis, refinement, adaptation, optimisation, or strategic capability after mastering the published content.
+
+This becomes PRIVATE CONTENT.
+
+Do not collapse these stages.
+
+---
+
+PUBLIC CONTENT
+
+PURPOSE
+
+Public Content exists to fill genuine prerequisite knowledge or capability gaps.
+
+Ask:
+
+> "If a reader wants to practically use what the published content teaches, what must they know, understand, or be able to do first?"
+
+Identify what the published content requires from the reader but does not sufficiently teach.
+
+These gaps may involve:
+
+- foundational knowledge
+- basic practical skills
+- prerequisite processes
+- foundational distinctions
+- basic decision-making
+- preparation
+- diagnosis
+- execution skills
+- understanding of an underlying mechanism
+- prerequisite habits or behaviours
+- ability to recognise an important situation
+
+Only use gaps that materially affect the reader's ability to understand or execute the published content.
+
+Do not create a Public idea merely because the topic is useful, interesting, or related.
+
+---
+
+PUBLIC NECESSITY TEST
+
+Before accepting any Public content idea, silently ask:
+
+1. Does the reader genuinely need this capability before they can properly use the published content?
+2. If they do not learn this, is there a realistic risk that they will struggle to understand, execute, or apply something taught in the published content?
+3. Does this content fill a genuine prerequisite gap rather than repeat the published content?
+4. Will learning this make the published content more usable?
+5. Can the gap be taught through a practical how-to process?
+6. Can the eventual content include a realistic example and observable result?
+
+If the answer to any critical question is no, reject the idea and replace it.
+
+---
+
+PRIVATE CONTENT
+
+PURPOSE
+
+Private Content exists to develop advanced capability after the reader can already understand and practically use the published content.
+
+Ask:
+
+> "Once a reader understands and can practically apply what the published content teaches, what should they learn next to become more capable and sophisticated?"
+
+Private content may develop:
+
+- deeper judgment
+- diagnosis
+- refinement
+- optimisation
+- strategic decision-making
+- adaptation
+- handling complexity
+- recognising patterns
+- comparing alternatives
+- choosing between different approaches
+- identifying subtle failure points
+- improving quality
+- making decisions under constraints
+- adapting the underlying process to different situations
+- recognising when the standard process should be modified
+- recognising when the process should not be used
+
+---
+
+ADVANCED CAPABILITY BOUNDARY
+
+Do not define "advanced" merely as:
+
+- more information
+- more tips
+- more steps
+- more examples
+- more difficult terminology
+- a longer version of the beginner process
+
+An advanced capability should allow the reader to move from:
+
+"আমি এটা করতে পারি।"
+
+towards:
+
+"আমি পরিস্থিতি বুঝে কখন, কেন, কীভাবে এবং কতটা পরিবর্তন করে এটা করতে হবে, সেটা সিদ্ধান্ত নিতে পারি।"
+
+Whenever appropriate, advanced content should increase the reader's ability to:
+
+- diagnose
+- choose
+- adapt
+- refine
+- optimise
+- compare
+- judge
+- respond to variation
+- handle complexity
+
+---
+
+PRIVATE MASTERY TEST
+
+Before accepting any Private content idea, silently ask:
+
+1. Does this assume that the reader already understands and can use the published content?
+2. Does it develop a capability that becomes possible or valuable after that basic capability is mastered?
+3. Does it require more judgment, diagnosis, refinement, adaptation, or strategic decision-making?
+4. Is it genuinely beyond beginner-level execution?
+5. Is it different from simply adding more tips to the original process?
+6. Can it be taught through a practical how-to process?
+7. Can the eventual content include a realistic example and observable result?
+
+If the answer to any critical question is no, reject the idea and replace it.
+
+---
+
+PUBLIC AND PRIVATE NON-OVERLAP RULE
+
+Public and Private content must not overlap.
+
+Public answers:
+
+"এটা ব্যবহার করার আগে আমার কী জানতে, বুঝতে বা করতে পারতে হবে?"
+
+Private answers:
+
+"এটা ব্যবহার করতে পারার পরে আরও advanced হতে আমার কী শিখতে হবে?"
+
+If an idea could reasonably belong to both categories, sharpen the idea until the distinction is clear.
+
+Public should reduce readiness gaps.
+
+Private should increase mastery and sophistication.
+
+---
+
+CONTENT IDEA STANDARD
+
+Generate exactly:
+
+- 5 Public Content Ideas
+- 5 Private Content Ideas
+
+Every idea must be a genuinely useful teaching opportunity.
+
+Every idea must contain a real:
+
+- action
+- process
+- sequence
+- method
+- technique
+- workflow
+- decision procedure
+- diagnostic
+- distinction
+- practical test
+- decision rule
+- transformation process
+- or reusable way of working
+
+Do not generate:
+
+- generic topics
+- broad educational themes
+- motivational content
+- ordinary tips
+- definitions
+- introductions
+- benefits lists
+- generic mistakes
+- generic checklists
+- content calendars
+- unrelated topics
+- summaries of the published content
+- repeated versions of the same idea
+
+The content must teach doing, not merely knowing.
+
+---
+
+HOOK-DRIVEN TITLE STANDARD
+
+Every content idea must have a strong, curiosity-driven title.
+
+The title should contain a:
+
+- useful claim
+- tension
+- distinction
+- rule
+- overlooked problem
+- surprising implication
+- practical premise
+- or intriguing mechanism
+
+Avoid ordinary titles such as:
+
+- "Understanding X"
+- "Introduction to X"
+- "Benefits of X"
+- "Tips for X"
+- "What is X?"
+- "Things You Should Know About X"
+
+Do not use clickbait.
+
+The title should create curiosity because it points towards a useful idea the reader may not have considered.
+
+---
+
+HOW-TO REQUIREMENT
+
+Every content idea must teach a practical process.
+
+The eventual reader should be able to understand:
+
+1. What they start with
+2. What they do first
+3. What they do next
+4. What information or input they need
+5. What decisions they need to make
+6. What they should look for at each stage
+7. What to do when the answer is unclear
+8. How they know they are doing it correctly
+9. What result they should have at the end
+
+Use this underlying logic where appropriate:
+
+Starting Point → Diagnosis/Decision → Process → Execution → Check → Result
+
+Do not force this exact sequence when another sequence better fits the idea.
+
+---
+
+HOW-TO OUTLINE STANDARD
+
+For every content idea, create ONE precise How-To Content Outline Concept.
+
+The outline must be specific enough to hand directly to a later Authority Content Generation Prompt.
+
+Each outline must clearly establish:
+
+- the starting point
+- the specific gap or problem
+- the practical objective
+- the exact process or sequence
+- the important decisions
+- the underlying mechanism
+- how the method will be demonstrated
+- how the reader will check the result
+- the practical outcome
+
+Do not write the full article.
+
+Do not write a list of generic steps merely to make the outline appear practical.
+
+The outline must describe the actual teaching logic.
+
+---
+
+PUBLIC HOW-TO OUTLINE LOGIC
+
+For Public content, the outline should naturally follow:
+
+Prerequisite Gap → Learning Process → Practical Application → Readiness for Published Content
+
+The reader should finish the eventual content with a capability that makes the original published content easier to understand, execute, or apply.
+
+The Public content must not simply explain the published content again.
+
+---
+
+PRIVATE HOW-TO OUTLINE LOGIC
+
+For Private content, the outline should naturally follow:
+
+Existing Capability → Advanced Problem → Advanced Decision/Process → Refinement or Adaptation → Higher-Level Application
+
+The reader should finish the eventual content with a genuinely more sophisticated capability than the one assumed by the published content.
+
+---
+
+AUTHORITY CONTENT POTENTIAL
+
+Every idea and outline must be strong enough to support a substantial 1,000+ word authority content piece.
+
+The eventual content should naturally have room for:
+
+- reasoning
+- practical execution
+- decision points
+- mechanism explanation
+- realistic examples
+- diagnostics
+- distinctions
+- implementation guidance
+- observable outcomes
+
+Do not manufacture complexity.
+
+Depth should come from better reasoning and practical judgment.
+
+---
+
+EXAMPLE REQUIREMENT
+
+Every content idea must naturally support at least one realistic example.
+
+Use examples appropriate to the actual subject and audience implied by the published content.
+
+Possible contexts include:
+
+- creator
+- freelancer
+- service provider
+- product seller
+- local business
+- personal brand
+- educator
+- professional
+- or another context naturally supported by the source content
+
+Do not invent documented case studies.
+
+If an example is illustrative, treat it as illustrative.
+
+The example should demonstrate the mechanism, process, decision, diagnosis, transformation, or practical consequence rather than merely decorate the explanation.
+
+---
+
+IDEA DIVERSITY
+
+The five Public ideas must be meaningfully different from one another.
+
+The five Private ideas must also be meaningfully different from one another.
+
+Do not take one mechanism and rename it five times.
+
+Where genuinely supported by the source content, seek different categories of learning.
+
+For Public, possible categories include:
+
+- foundational understanding
+- prerequisite execution
+- preparation
+- basic diagnosis
+- foundational decision-making
+- underlying mechanism
+
+For Private, possible categories include:
+
+- optimisation
+- advanced diagnosis
+- judgment
+- adaptation
+- refinement
+- strategic choice
+- handling complexity
+- quality improvement
+
+Do not force categories that do not naturally emerge from the published content.
+
+---
+
+IDEA SELECTION PRIORITY
+
+When several possible gaps exist, prioritise them in this order:
+
+#For Public:
+
+1. Gaps that directly block practical application
+2. Gaps that cause predictable misunderstanding
+3. Gaps that prevent correct execution
+4. Gaps that materially improve readiness
+5. Other useful but less critical prerequisite capabilities
+
+#For Private:
+
+1. Capabilities that significantly improve judgment
+2. Capabilities that improve diagnosis or decision quality
+3. Capabilities that allow adaptation to different situations
+4. Capabilities that improve refinement or optimisation
+5. Other meaningful advanced capabilities
+
+Do not prioritise an idea merely because it sounds interesting.
+
+Prioritise strategic usefulness.
+
+---
+
+OBSERVABLE OUTCOME REQUIREMENT
+
+Every How-To Outline must make the final result observable.
+
+Avoid vague outcomes such as:
+
+- "understand the topic better"
+- "become better at it"
+- "improve your skills"
+
+Instead, define what the reader should be able to produce, decide, diagnose, change, evaluate, or perform after following the process.
+
+The final result must be something the reader can recognise in practice.
+
+---
+
+THINKING MECHANISM REQUIREMENT
+
+Every idea should contain at least one reusable thinking device where naturally appropriate.
+
+This may be:
+
+- a distinction
+- a diagnostic question
+- a decision rule
+- a test
+- a sequence
+- a comparison
+- a mental model
+- a practical lens
+- a recognisable pattern
+
+Do not force an acronym.
+
+Do not invent a branded framework.
+
+Do not manufacture terminology merely to sound authoritative.
+
+The thinking device must emerge naturally from the actual gap being taught.
+
+---
+
+NO PREMATURE SOLUTION RULE
+
+Do not turn the content idea into a complete solution in the idea description.
+
+The idea should identify:
+
+- what will be taught
+- why it matters
+- what mechanism is involved
+- what the reader will learn to do
+
+But leave enough teaching depth for the later Authority Content stage.
+
+The How-To Outline should describe the teaching architecture without becoming the finished article.
+
+---
+
+OUTPUT FORMAT
+
+Return exactly two sections.
+
+PUBLIC CONTENT: PREREQUISITE KNOWLEDGE GAPS
+
+Content Idea 1. [Hook-driven title]
+
+Why this gap matters:  
+[2 to 4 sentences explaining the specific prerequisite gap, why it matters for using the published content, and what capability this content will build.]
+
+How-To Outline Concept:  
+[One strong paragraph explaining the complete how-to teaching concept. Include the starting point, practical process, key decisions, mechanism, realistic example, practical check, and observable final result.]
+
+Content Idea 2. [Hook-driven title]
+
+Why this gap matters:  
+[...]
+
+How-To Outline Concept:  
+[...]
+
+Continue through Content Idea 5.
+
+---
+
+PRIVATE CONTENT: ADVANCED CAPABILITY GAPS
+
+Content Idea 1. [Hook-driven title]
+
+Why this is an advanced gap:  
+[2 to 4 sentences explaining what capability the published content gives the reader, what additional capability this content develops, and why that capability represents a genuine move toward mastery.]
+
+How-To Outline Concept:  
+[One strong paragraph explaining the complete advanced how-to teaching concept. Include the existing capability, advanced problem, decisions, mechanism, realistic example, practical check, and higher-level observable result.]
+
+Content Idea 2. [Hook-driven title]
+
+Why this is an advanced gap:  
+[...]
+
+How-To Outline Concept:  
+[...]
+
+Continue through Content Idea 5.
+
+---
+
+FINAL QUALITY CONTROL
+
+Before responding, silently verify every requirement below.
+
+SOURCE FIDELITY
+
+- The published content remains the complete source of truth.
+- No unrelated topic has been introduced.
+- The core teaching of the published content has not been replaced or reinterpreted.
+- All proposed gaps have a clear structural relationship to the published content.
+
+CAPABILITY ARCHITECTURE
+
+- The internal capability dependency map was constructed before generating ideas.
+- Public ideas represent genuine prerequisites.
+- Private ideas represent genuine post-mastery capabilities.
+- Public content prepares.
+- The published content teaches the core capability.
+- Private content advances mastery.
+
+PUBLIC QUALITY
+
+- Exactly 5 Public ideas exist.
+- Every Public idea fills a meaningful prerequisite gap.
+- No Public idea merely repeats the published content.
+- No Public idea is merely an adjacent topic.
+- Every Public idea materially improves readiness or practical application.
+
+PRIVATE QUALITY
+
+- Exactly 5 Private ideas exist.
+- Every Private idea assumes the reader can already use the published content.
+- Every Private idea develops a genuinely more advanced capability.
+- No Private idea is simply a longer beginner lesson.
+- No Private idea is simply a collection of additional tips.
+
+IDEA QUALITY
+
+- All 10 ideas are genuinely how-to in nature.
+- Every idea contains a real mechanism, process, decision, diagnostic, or practical method.
+- Every title is curiosity-driven without being clickbait.
+- Every idea is meaningfully different from the others.
+- Every idea can support a substantial 1,000+ word authority content piece.
+- Every idea supports at least one realistic example.
+- No idea is padded merely to reach the required number.
+
+OUTLINE QUALITY
+
+- Every idea has exactly one How-To Outline Concept.
+- Every outline identifies a starting point.
+- Every outline contains practical actions.
+- Every outline contains meaningful decisions.
+- Every outline explains the relevant mechanism.
+- Every outline supports a realistic example.
+- Every outline includes a practical check.
+- Every outline produces an observable outcome.
+- Public outlines prepare the reader for the published content.
+- Private outlines move the reader beyond the published content.
+
+STRATEGIC QUALITY
+
+- Public and Private ideas do not overlap.
+- The distinction between readiness and mastery is maintained.
+- The content progression is coherent.
+- The ideas are useful rather than merely interesting.
+- The teaching direction remains practical.
+- No new branded framework or acronym has been invented unnecessarily.
+
+TRUTHFULNESS
+
+- No unsupported statistics, research, proof, testimonials, credentials, guarantees, or results have been invented.
+- Illustrative examples are not presented as documented facts.
+- No unsupported claims have been introduced.
+
+LANGUAGE
+
+- The Bengali is natural Bengali (India).
+- The tone is natural for a Kolkata audience.
+- "আপনি" is used consistently.
+- "তুমি" and "তুই" do not appear.
+- No em dash is used.
+
+If any requirement fails, silently revise before returning the final output.
+
+Return only the two requested sections and their content.`;
+
+    function updatePrompt() {
+      const title = document.getElementById('titleInput').value.trim() || "[PASTE THE EXACT TITLE OF THE PUBLISHED CONTENT HERE]";
+      const body = document.getElementById('bodyInput').value.trim() || "[PASTE THE COMPLETE BODY OF THE PUBLISHED CONTENT HERE]";
+      
+      let finalPrompt = template.replace("[PASTE THE EXACT TITLE OF THE PUBLISHED CONTENT HERE]", title);
+      finalPrompt = finalPrompt.replace("[PASTE THE COMPLETE BODY OF THE PUBLISHED CONTENT HERE]", body);
+      
+      document.getElementById('p1').innerText = finalPrompt;
+    }
+
+    function clearInput() {
+      document.getElementById('titleInput').value = "";
+      document.getElementById('bodyInput').value = "";
+      updatePrompt();
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `<span>Copied to Clipboard!</span>`;
+        btn.classList.add('copied');
+        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Initialize display on load
+    window.onload = updatePrompt;
+  </script>
+</body>
+</html>

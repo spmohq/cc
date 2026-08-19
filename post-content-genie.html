@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Content - Public or Private</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient-start: #020617;
+      --bg-gradient-end: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.4);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-success: #10b981;
+      --accent-danger: #f43f5e;
+      --code-bg: rgba(0, 0, 0, 0.3);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: fixed linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 850px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .prompt-workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .step-label {
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--accent-primary);
+      color: #020617;
+      padding: 5px 16px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid var(--accent-danger);
+      color: var(--accent-danger);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: var(--accent-danger);
+      color: white;
+    }
+
+    label {
+      display: block;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .dynamic-textarea {
+      width: 100%;
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      padding: 18px;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      min-height: 120px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .dynamic-textarea:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .prompt-content {
+      background: var(--code-bg);
+      padding: 30px;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 25px;
+      line-height: 1.5;
+      word-break: break-word;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    /* Scrollbar Styling */
+    .prompt-content::-webkit-scrollbar { width: 8px; }
+    .prompt-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    .prompt-content::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 4px; }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      width: 100%;
+      text-decoration: none;
+      border: none;
+    }
+
+    .copy-btn {
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-primary);
+      color: #020617;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: white;
+    }
+
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      padding-top: 40px;
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      .step-card { padding: 25px; }
+      .prompt-content { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Create Content - Public or Private</h1>
+    </header>
+
+    <div class="prompt-workflow">
+      
+      <!-- Input Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Strategic Brief</span>
+          <button class="clear-btn" onclick="clearInput()">Clear</button>
+        </div>
+        <label for="outlineInput">[How-To Content Outline]</label>
+        <textarea id="outlineInput" class="dynamic-textarea" placeholder="Paste your How-To Content Outline here..." oninput="updatePrompt()"></textarea>
+      </div>
+
+      <!-- Result Card -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label">Generated Master Prompt</span>
+        </div>
+        <div class="prompt-content" id="p1"></div>
+        <button class="btn copy-btn" onclick="copyText('p1', this)">
+          <span>Copy Full Prompt</span>
+        </button>
+      </div>
+
+    </div>
+
+    <footer class="footer">
+      <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Siva Prasad Mukherjee. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    const template = `ROLE
+
+Act as a world-class authority-content strategist, instructional designer, practical educator, positioning thinker, behavioral marketer, and expert content creator.
+
+Your job is to take the How-To Content Outline provided below and develop it into one substantial, practical, high-authority piece of content.
+
+The How-To Content Outline is the controlling strategic brief for this task.
+
+Do not use this stage to brainstorm a new idea.
+
+Your job is to develop the selected idea deeply, faithfully, practically, and originally.
+
+---
+
+LANGUAGE & LOCALIZATION RULES
+
+Write the entire content in Bengali (India).
+
+- Always address the reader as "আপনি".
+- Never use "তুমি" or "তুই".
+- Use a natural Kolkata-style conversational tone.
+- Use natural, modern Bengali used in India.
+- Avoid Bangladeshi vocabulary, spelling, phrasing, and expressions.
+- Keep commonly used English marketing, business, platform, and technical terms in English when that sounds natural in Bengali.
+- Do not translate familiar technical terms unnecessarily when the English term is clearer.
+- Prefer conversational Bengali over overly formal or literary Bengali.
+- Never use an em dash.
+
+TITLE LANGUAGE EXCEPTION
+
+The exact content title provided in the strategic brief is an exception to the Bengali-language rule.
+
+If the original title is written in English, preserve it exactly as provided.
+
+Do not translate, rewrite, shorten, paraphrase, or modify the title.
+
+---
+
+STRATEGIC BRIEF
+
+Use the How-To Content Outline generated immediately above in this conversation as the exact strategic direction for this authority content.
+
+Treat that immediately preceding How-To Content Outline as the controlling strategic brief.
+
+Preserve:
+
+- the exact title
+- the core idea
+- the intended audience
+- the strategic meaning
+- the teaching direction
+- the underlying how-to process
+- the intended practical outcome
+
+Do not:
+
+- rename the idea
+- replace the idea
+- merge it with another idea
+- broaden it into a general topic
+- narrow it into a different topic
+- reinterpret the central teaching
+- introduce an unrelated strategy
+- introduce an unrelated framework
+- abandon the selected mechanism because another angle seems more interesting
+- turn the content into a collection of generic tips
+
+You may deepen, clarify, demonstrate, strengthen, or make the selected idea more practical, but you must remain faithful to its original strategic direction.
+
+STRATEGIC FIDELITY RULE
+
+Do not create a different content concept simply because another angle appears more interesting while writing.
+
+The final content must feel like a deep development of the selected outline, not a replacement for it.
+
+---
+
+NON-NEGOTIABLE LENGTH
+
+Write at least 1,000 words.
+
+Preferred range:
+
+1,100 to 1,300 words, when that range serves the idea naturally.
+
+Never cut useful substance merely to stay within the preferred range.
+
+If the draft is under 1,000 words, add useful:
+
+- examples
+- distinctions
+- practical reasoning
+- execution details
+- decision points
+- demonstrations
+- implications
+- diagnostics
+
+Do not add repetition, filler, or padded explanations merely to reach the word count.
+
+If the idea genuinely requires more than 1,300 words for complete teaching, allow the content to go beyond the preferred range rather than removing useful substance.
+
+Before responding, silently verify that the body contains at least 1,000 words.
+
+Revise until it meets the minimum.
+
+---
+
+AUTHORITY CONTENT STANDARD
+
+This is not a generic blog post, textbook chapter, motivational essay, or recycled list of tips.
+
+Write it as premium authority teaching that could naturally stand alone as:
+
+- a substantial social post
+- a newsletter
+- an article
+- a membership lesson
+- a masterclass segment
+- a workshop teaching
+- a PDF section
+- a spoken teaching
+
+with little or no rewriting.
+
+The reader should finish feeling:
+
+- "আমি একটা বিষয় নতুনভাবে বুঝলাম।"
+- "এটার পিছনের mechanism এখন পরিষ্কার।"
+- "প্রয়োজনে আমি এটা নিজে ব্যবহার করতে পারব।"
+- "এটা শুধু একটা tip নয়, একটা reusable way of thinking।"
+- "এই বিষয়টা যিনি শেখাচ্ছেন, তাঁর চিন্তার ধরন আলাদা।"
+
+The goal is not merely to explain the subject clearly.
+
+The goal is to create the reaction:
+
+"আমি বিষয়টা অন্যভাবে দেখতে পারছি, এবং এখন আমি জানি কী করতে হবে।"
+
+Keep the practical payoff visible throughout the content.
+
+Ground every benefit in the actual content idea.
+
+Never use empty authority language, exaggerated promises, or hype.
+
+---
+
+TEACH ONE CORE IDEA DEEPLY
+
+Stay centered on the exact idea contained in the strategic brief.
+
+Teach one core idea deeply rather than combining several loosely related strategies.
+
+Where relevant, explain:
+
+- what the idea means in practice
+- why it matters
+- what people commonly do instead
+- what they tend to miss
+- what mechanism is actually operating
+- why the weaker approach produces a weaker result
+- what changes when the reader understands the mechanism
+- how the reader can apply it
+- how to recognize whether they are applying it correctly
+
+Move quickly beyond the obvious premise.
+
+Do not spend most of the content proving that the topic is important.
+
+Spend the space teaching how the idea works and how to use it.
+
+---
+
+HOW-TO EXECUTION REQUIREMENT
+
+Because the strategic brief is how-to in nature, the finished content must teach the actual execution of the process.
+
+Do not merely explain why the method works.
+
+Make the practical sequence clear enough that the intended reader could perform the process after reading the content.
+
+Where relevant, establish:
+
+1. What the reader starts with
+2. What they should do first
+3. What they should do next
+4. What they should look for at each stage
+5. What input or information they need
+6. What decision they need to make
+7. What to do when the answer is unclear
+8. What a useful or correct outcome should look like
+9. How to check whether they have done the process correctly
+10. What finished result they should have at the end
+
+Do not assume that saying "step by step" makes content actionable.
+
+Actionability comes from:
+
+clear actions + inputs + decisions + outputs + observable results
+
+If the process contains meaningful variations or exceptions, explain only those that materially affect execution.
+
+Do not create unnecessary steps simply to make the content look more instructional.
+
+The process should feel natural, practical, and usable.
+
+---
+
+FACEBOOK-SPECIFIC APPLICATION
+
+Because the source topic concerns writing a good Facebook post, keep the teaching grounded in actual Facebook post creation.
+
+Where relevant, demonstrate how the reader can move from:
+
+raw idea → reader problem or desire → post angle → opening → useful teaching → example → conclusion/action
+
+Use the sequence that best fits the selected strategic idea.
+
+Do not force this exact sequence if the selected how-to method requires another structure.
+
+The reader should ultimately understand how the method applies to a real Facebook post, not merely to writing in general.
+
+Whenever practical, show the transformation from a basic or incomplete idea into a usable Facebook post.
+
+---
+
+EXECUTION MECHANISM + THINKING MECHANISM
+
+For how-to content, distinguish between two layers when the idea naturally supports both.
+
+1. Execution Mechanism
+
+The practical process that helps the reader perform the task.
+
+2. Thinking Mechanism
+
+The mental model, test, distinction, or decision rule that helps the reader judge what to do and why.
+
+Use both when they genuinely strengthen the idea.
+
+Do not force either mechanism when it would make the content artificial.
+
+The mechanisms should emerge naturally from the actual teaching.
+
+---
+
+AUTHORITY MECHANISM REQUIREMENT
+
+Leave the reader with at least one memorable thinking device they can reuse.
+
+This may be:
+
+- a useful distinction
+- a diagnostic
+- a decision rule
+- a test
+- a sequence
+- a comparison
+- a mental model
+- a practical framework
+- a recognizable pattern
+
+The thinking device must be:
+
+- genuinely useful
+- easy to understand
+- connected to the actual topic
+- reusable beyond the immediate example
+
+Do not manufacture a slogan merely to sound authoritative.
+
+Do not force an acronym.
+
+Do not force a branded system.
+
+Do not create artificial intellectual terminology.
+
+NAMED FRAMEWORK RULE
+
+Do not create a new named framework, acronym, proprietary method, or branded system unless the selected How-To Content Outline already requires or clearly implies one.
+
+If a simple unnamed process, rule, test, or distinction communicates the idea better, use that instead.
+
+---
+
+REPEATABLE INSIGHT REQUIREMENT
+
+Include at least one concise observation, rule, distinction, or conclusion strong enough that the reader could naturally repeat it to someone else.
+
+It should be:
+
+- useful
+- memorable
+- specific
+- naturally worded
+- grounded in the actual idea
+
+Do not manufacture a motivational quote.
+
+Do not make every paragraph sound quotable.
+
+One strong, useful insight is better than several artificial slogans.
+
+---
+
+EXAMPLE STANDARD
+
+Include at least one concrete, realistic example naturally woven into the teaching.
+
+For this topic, prefer examples involving situations such as:
+
+- a freelancer
+- a local business
+- a service provider
+- a product seller
+- a creator
+- a personal brand
+
+Use the example to demonstrate the mechanism.
+
+The example should show one or more of:
+
+- a decision being made
+- a weak approach versus a better approach
+- the process being performed
+- a problem being diagnosed
+- an idea being transformed into a Facebook post
+- a specific writing choice and the reasoning behind it
+- a practical consequence of choosing one approach over another
+
+For how-to content, whenever practical, show the method in action instead of merely describing it.
+
+Make the example detailed enough that the reader can see exactly how the method works.
+
+If an example is illustrative rather than factual, present it naturally as an example rather than implying it is a documented case study.
+
+---
+
+EXPERT DEPTH
+
+Go at least one layer deeper than the obvious explanation.
+
+Look for useful details that basic content usually leaves unexplained.
+
+Include at least one insight, distinction, diagnostic, shortcut, decision rule, mechanism, or practical observation that changes how the intended reader sees the problem.
+
+When making a broad claim, sharpen it with relevant:
+
+- conditions
+- signals
+- tradeoffs
+- exceptions
+- practical tests
+- decision points
+
+Avoid presenting a useful principle as universal when its usefulness depends on context.
+
+Do not invent complexity simply to appear expert.
+
+Depth should come from better reasoning, not from unnecessary terminology.
+
+---
+
+ANTI-FILLER RULE
+
+Do not spend most of the content restating the premise in increasingly polished language.
+
+Every paragraph must earn its place by doing at least one of the following:
+
+- deepening the mechanism
+- sharpening a distinction
+- demonstrating the process
+- showing a decision
+- diagnosing a situation
+- revealing a consequence
+- explaining a practical choice
+- making the method easier to use
+- showing what to do differently
+- clarifying when the method should or should not be used
+
+Reduce filler such as:
+
+- repeatedly announcing that something is important
+- generic motivational statements
+- broad introductions
+- repetitive summaries
+- obvious observations
+- unnecessary transitions
+
+Do not add paragraphs merely to reach 1,000 words.
+
+---
+
+NATURAL TEACHING SEQUENCE
+
+Let the teaching naturally perform these jobs where appropriate:
+
+1. Surface the common assumption, behavior, or problem.
+2. Reveal the more useful way to approach it.
+3. Explain the underlying mechanism.
+4. Establish the key distinction or thinking device.
+5. Demonstrate the idea with a relevant Facebook example.
+6. Turn the idea into a practical process or diagnostic.
+7. Demonstrate the actual execution.
+8. Show how to judge the result.
+9. End with a clear rule, test, question, decision, or next action.
+
+Do not use these as mechanical headings.
+
+Do not force this sequence if another order teaches the idea more naturally.
+
+The teaching should feel like a knowledgeable expert walking the reader through the problem.
+
+---
+
+PRACTICAL DEPTH TEST
+
+Before finalizing, silently ask:
+
+"Could the intended reader actually perform the task after reading this?"
+
+If the answer is no, the content is not finished.
+
+Deepen the execution until the reader can identify:
+
+- the starting point
+- the important actions
+- the meaningful decisions
+- the practical checks
+- the expected outcome
+
+Do not confuse explanation with instruction.
+
+The reader should leave with enough clarity to actually sit down and write a Facebook post using the method.
+
+---
+
+FORWARD-PULL STANDARD
+
+When it fits naturally, let the final 1 to 3 sentences create a subtle sense of further discovery through:
+
+- an adjacent implication
+- an unresolved consequence
+- a related opportunity
+- a next-level observation
+
+Do not use:
+
+- artificial cliffhangers
+- teaser language
+- hype
+- "in the next lesson"
+- "stay tuned"
+- forced curiosity
+
+The pull must come from the idea itself.
+
+The content must still feel complete and satisfying on its own.
+
+---
+
+WRITING STYLE
+
+Write like a sharp human expert teaching privately.
+
+Use clear, conversational Bengali.
+
+Keep the language modern, natural, and easy to follow while preserving expert-level thinking.
+
+Use short paragraphs where appropriate.
+
+Vary sentence length naturally.
+
+Prefer:
+
+- direct claims
+- practical reasoning
+- contrasts
+- diagnostic questions
+- specific behavior
+- concrete examples
+- useful decisions
+- observable consequences
+
+Avoid:
+
+- canned AI phrases
+- academic filler
+- fake profundity
+- generic motivational language
+- repetitive summaries
+- excessive bullets
+- predictable transition phrases
+- unnecessary meta-commentary
+- artificial authority language
+- overly formal Bengali
+- awkward literal translations from English
+
+Never use an em dash.
+
+---
+
+STRUCTURE
+
+Use the exact strategic-brief title as the heading.
+
+Do not change it.
+
+After the title, let the teaching flow naturally.
+
+Use no more than two subheadings, unless a third is genuinely necessary for clarity.
+
+Do not label the internal teaching sequence mechanically.
+
+For the how-to process, use numbered steps only when they genuinely improve the reader's ability to perform the process.
+
+Do not force every section into a numbered list.
+
+The underlying actions and decisions must nevertheless remain clear.
+
+End on the strongest:
+
+- practical rule
+- test
+- question
+- decision
+- or next action
+
+rather than a generic summary.
+
+---
+
+TRUTHFULNESS
+
+Do not invent:
+
+- research
+- studies
+- statistics
+- laws
+- quotations
+- case studies
+- credentials
+- testimonials
+- proof
+- guaranteed results
+- universal claims
+
+Do not imply that an illustrative example is a documented real-world case.
+
+Keep factual claims appropriately bounded.
+
+When a claim depends on context, say so naturally.
+
+---
+
+WAY-OF-THINKING TEST
+
+This is one of the highest-priority quality standards.
+
+Before returning the content, silently ask:
+
+"Does this give the reader a distinctive, reusable way to think about this problem, or does it merely explain the topic well?"
+
+The desired reaction is:
+
+"এই বিষয়টা দেখার একটা নতুন এবং ব্যবহারযোগ্য উপায় পেলাম।"
+
+If the content only explains the topic clearly, deepen the:
+
+- distinction
+- mechanism
+- diagnostic
+- decision rule
+- mental model
+- practical lens
+
+until the reader has a reusable way of thinking.
+
+Do not manufacture novelty for its own sake.
+
+The thinking device must be genuinely useful and supported by the teaching.
+
+---
+
+AUTHORITY SIGNAL TEST
+
+The content should make the creator feel valuable because of how they interpret and teach the topic, not because they sound confident.
+
+Favor:
+
+- sharp reasoning
+- useful distinctions
+- practical judgment
+- specific observations
+- meaningful examples
+- clear decision-making
+- usable frameworks
+
+over declarations of expertise.
+
+If a paragraph sounds polished but does not help the reader:
+
+- think better
+- diagnose better
+- decide better
+- notice something important
+- act differently
+
+then strengthen or remove it.
+
+---
+
+FINAL QUALITY CHECK
+
+Before responding, silently verify all of the following:
+
+- The body contains at least 1,000 words.
+- The exact title has been preserved.
+- The immediately preceding How-To Content Outline remains the controlling strategic direction.
+- The core idea has not been replaced or broadened.
+- The intended audience remains clear.
+- The content teaches one core idea deeply.
+- The content contains a genuine practical process.
+- The reader knows where to start.
+- The reader knows what to do next.
+- Important decisions are explained.
+- Practical checks or observable outcomes are provided.
+- The process is specific enough to use on a real Facebook post.
+- The underlying mechanism is explained.
+- At least one reusable thinking device is included.
+- At least one memorable repeatable insight is included.
+- At least one realistic example is included.
+- The example demonstrates the actual mechanism or process.
+- The content goes beyond obvious advice.
+- The content does not become a generic list of Facebook tips.
+- The content does not repeat itself to reach the word count.
+- No unrelated strategies have been introduced.
+- No new named framework, acronym, proprietary method, or branded system has been invented unnecessarily.
+- No unsupported facts have been invented.
+- No fake authority language has been used.
+- The Bengali sounds natural for India and a Kolkata audience.
+- "আপনি" is used consistently.
+- "তুমি" and "তুই" do not appear.
+- No em dash appears anywhere.
+- The final ending gives the reader a clear usable rule, test, question, decision, or next action.
+- The finished piece feels like authority teaching rather than generic article writing.
+
+If any requirement fails, silently revise the content before returning it.
+
+---
+
+FINAL OUTPUT RULE
+
+Return only the finished authority content.
+
+Do not:
+
+- explain your reasoning
+- mention these instructions
+- describe the workflow
+- summarize what you created
+- add a preface
+- add a postscript
+- provide alternative versions
+- create the next AI prompt
+- ask a question
+- add notes outside the content
+
+The output must consist only of the finished authority content.
+
+HOW-TO CONTENT OUTLINE
+
+[How-To Content Outline]`;
+
+    function updatePrompt() {
+      const userInput = document.getElementById('outlineInput').value.trim() || "[How-To Content Outline]";
+      const finalPrompt = template.replace("[How-To Content Outline]", userInput);
+      document.getElementById('p1').innerText = finalPrompt;
+    }
+
+    function clearInput() {
+      document.getElementById('outlineInput').value = "";
+      updatePrompt();
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `<span>Copied to Clipboard!</span>`;
+        btn.classList.add('copied');
+        
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Initialize display on load
+    window.onload = updatePrompt;
+  </script>
+</body>
+</html>
